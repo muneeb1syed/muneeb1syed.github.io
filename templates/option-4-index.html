@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muneeb Syed — Option 4 · Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..600;1,14..32,400&display=swap" rel="stylesheet">
+<style>
+	:root { --bg:#fbfaf7; --ink:#161513; --dim:#8b877d; --line:#e4e0d5; --blue:#2743c8; }
+	* { margin:0; padding:0; box-sizing:border-box; }
+	body { background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; font-size:.92rem; line-height:1.6; }
+	a { color:inherit; text-decoration:none; }
+	a:hover { color:var(--blue); }
+
+	.layout { display:grid; grid-template-columns:17rem 1fr; min-height:100vh; max-width:90rem; margin:0 auto; }
+
+	/* sidebar */
+	aside { border-right:1px solid var(--line); padding:2.4rem 2rem; position:sticky; top:0; height:100vh; display:flex; flex-direction:column; }
+	aside .name { font-weight:600; font-size:1rem; letter-spacing:-.01em; }
+	aside .role { color:var(--dim); margin-top:.2rem; font-size:.82rem; }
+	aside nav { margin-top:3rem; display:flex; flex-direction:column; gap:.55rem; }
+	aside nav a { font-size:.82rem; color:var(--dim); width:fit-content; }
+	aside nav a:hover { color:var(--blue); }
+	aside .foot { margin-top:auto; display:flex; flex-direction:column; gap:.4rem; font-size:.75rem; color:var(--dim); }
+	aside .foot a { text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line); }
+
+	main { padding:2.4rem 3rem 4rem; }
+	.intro { max-width:44rem; padding-bottom:3rem; }
+	.intro h1 { font-size:1.35rem; font-weight:500; letter-spacing:-.01em; line-height:1.5; }
+	.intro h1 .q { color:var(--dim); }
+	.intro p { margin-top:1rem; color:#4c4a43; max-width:60ch; }
+
+	h2.sec { font-size:.75rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); margin:3rem 0 .6rem; }
+
+	/* index table */
+	.itable { border-top:1px solid var(--ink); }
+	.irow { display:grid; grid-template-columns:4.5rem 5.5rem 1fr 13rem; gap:1.5rem; padding:.85rem 0; border-bottom:1px solid var(--line); align-items:baseline; }
+	.irow .yr, .irow .cat { font-size:.75rem; color:var(--dim); font-variant-numeric:tabular-nums; }
+	.irow .cat { text-align:right; }
+	.irow .title { font-weight:500; }
+	.irow .title span { color:var(--dim); font-weight:400; }
+
+	/* work entries with thumbs */
+	.entry { display:grid; grid-template-columns:9rem 1fr; gap:2rem; padding:1.4rem 0; border-bottom:1px solid var(--line); }
+	.entry img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; filter:saturate(.85); }
+	.entry h3 { font-size:1rem; font-weight:600; letter-spacing:-.01em; }
+	.entry .meta { font-size:.75rem; color:var(--dim); margin-bottom:.4rem; }
+	.entry p { color:#4c4a43; max-width:62ch; font-size:.88rem; }
+	.entry .laurel { margin-top:.5rem; font-size:.8rem; color:var(--blue); }
+
+	.note { max-width:56ch; color:#4c4a43; }
+	.note + .note { margin-top:.8rem; }
+
+	@media (max-width:860px){
+		.layout { grid-template-columns:1fr; }
+		aside { position:static; height:auto; border-right:none; border-bottom:1px solid var(--line); padding:1.6rem 1.4rem; }
+		aside nav { margin-top:1.4rem; flex-direction:row; flex-wrap:wrap; gap:1.1rem; }
+		aside .foot { margin-top:1.4rem; flex-direction:row; gap:1.1rem; }
+		main { padding:1.8rem 1.4rem 3rem; }
+		.irow { grid-template-columns:4rem 1fr; }
+		.irow .cat, .irow .who { display:none; }
+		.entry { grid-template-columns:1fr; gap:.9rem; }
+		.entry img { max-width:16rem; }
+	}
+</style>
+</head>
+<body>
+
+<div class="layout">
+	<aside>
+		<div>
+			<div class="name">Muneeb Syed</div>
+			<div class="role">Engineer &amp; Project Manager<br>Massachusetts</div>
+		</div>
+		<nav>
+			<a href="#about">About</a>
+			<a href="#experience">Experience</a>
+			<a href="#work">Work</a>
+			<a href="#teaching">Teaching</a>
+			<a href="#honors">Honors</a>
+		</nav>
+		<div class="foot">
+			<a href="mailto:muneeb.syed@youngmuslims.com">muneeb.syed@youngmuslims.com</a>
+			<a href="https://www.linkedin.com/in/muneeb1syed/">LinkedIn</a>
+			<a href="https://github.com/muneeb1syed">GitHub</a>
+			<span style="margin-top:.6rem;">© 2026</span>
+		</div>
+	</aside>
+
+	<main>
+		<div class="intro" id="about">
+			<h1>Muneeb Syed is an engineer and project manager working at the seam between operations and hardware. <span class="q">UConn Management &amp; Engineering for Manufacturing ’25 · PMP · currently a business process analyst in a global PMO.</span></h1>
+			<p>The through-line: captain of a World-Championship FTC robotics team, two summers in Amazon operations, two years running UConn’s emerging-tech lab, and a workshop habit that won’t quit. He likes complicated things that finally work.</p>
+		</div>
+
+		<h2 class="sec" id="experience">Experience</h2>
+		<div class="itable">
+			<div class="irow"><span class="yr">2025—</span><span class="yr">Full-time</span><span class="title">Business Process Analyst, Global PMO <span>· Olympus Corporation of the Americas</span></span><span class="cat">Process &amp; PMO</span></div>
+			<div class="irow"><span class="yr">2024</span><span class="yr">Summer</span><span class="title">Operations Intern <span>· Amazon</span></span><span class="cat">Operations</span></div>
+			<div class="irow"><span class="yr">2022–24</span><span class="yr">Part-time</span><span class="title">Lab Specialist, OPIM Innovate Lab <span>· UConn School of Business — visits up 231%</span></span><span class="cat">Emerging tech</span></div>
+			<div class="irow"><span class="yr">2023</span><span class="yr">Summer</span><span class="title">Area Manager Intern <span>· Amazon</span></span><span class="cat">Operations</span></div>
+		</div>
+
+		<h2 class="sec" id="work">Selected Work</h2>
+		<div style="border-top:1px solid var(--ink);">
+			<div class="entry">
+				<img src="../assets/img/craterbot.jpg" alt="CraterBot robot">
+				<div>
+					<div class="meta">2018–2021 · FIRST Tech Challenge · Team Captain</div>
+					<h3>Pioneer Robotics 12589</h3>
+					<p>Three seasons, three robots, and a run from local qualifiers to the World Championships in Detroit — 12th seed overall and 1st in autonomous programming. Owned the build schedule, engineering notebook, and the team.</p>
+					<div class="laurel">State Senate &amp; House citations, presented at the State House</div>
+				</div>
+			</div>
+			<div class="entry">
+				<img src="../assets/img/wearable.jpg" alt="Emergency wearable prototype">
+				<div>
+					<div class="meta">IoT · Massachusetts State Science &amp; Engineering Fair</div>
+					<h3>Emergency-alert wearable</h3>
+					<p>Detects fire, gas, extreme heat, and abnormal vitals, then texts emergency contacts the wearer’s live GPS position — no phone required. Built with Saad Mufti.</p>
+					<div class="laurel">Honorable Mention, MSSEF at MIT · State Senate citation</div>
+				</div>
+			</div>
+			<div class="entry">
+				<img src="../assets/img/range.jpg" alt="Haptic navigation rig">
+				<div>
+					<div class="meta">Assistive hardware · Arduino</div>
+					<h3>Haptic navigation for the visually impaired</h3>
+					<p>Five body-worn ultrasonic rangefinders translate distance into vibration, announcing obstacles at head, chest, and knee height before contact.</p>
+					<div class="laurel">1st, Worcester Regional Fair · 2nd, MSSEF</div>
+				</div>
+			</div>
+			<div class="entry">
+				<img src="../assets/img/arm.jpg" alt="Prosthetic arm bench">
+				<div>
+					<div class="meta">Computer vision · Robotics</div>
+					<h3>Gesture-steered prosthetic arm</h3>
+					<p>A prosthetic arm that mirrors gestures made by the user’s other arm, read through a camera — control without electrodes or anything invasive.</p>
+				</div>
+			</div>
+			<div class="entry">
+				<img src="../assets/img/skystone.jpg" alt="SkyBot on the field">
+				<div>
+					<div class="meta">Autonomy · MIT Beaver Works Summer Institute</div>
+					<h3>Autonomous LiDAR racecar</h3>
+					<p>Track navigation by LiDAR at MIT Lincoln Laboratory’s summer program — an early lesson in the gap between simulation and the floor.</p>
+				</div>
+			</div>
+		</div>
+
+		<h2 class="sec" id="teaching">Teaching &amp; Outreach</h2>
+		<p class="note">Designed and ran the Saint John’s Robotics Summer Camp for three years — a 60-hour course in 3D printing, laser cutting, CNC, and CAD, moved fully online in 2020 with Arduino kits shipped to every camper. Built a weekend FLL course for his old middle school, and spent two years demoing robots to some ten thousand visitors at WPI’s Touch Tomorrow.</p>
+		<p class="note">Off the clock: youth mentorship with Young Muslims — different curriculum, same principle. Show up consistently and hand people tools.</p>
+
+		<h2 class="sec" id="honors">Honors</h2>
+		<div class="itable">
+			<div class="irow"><span class="yr">2019</span><span class="yr">Detroit</span><span class="title">1st in Autonomous Programming · 12th seed overall <span>· FTC World Championships</span></span><span class="cat">Robotics</span></div>
+			<div class="irow"><span class="yr">2019</span><span class="yr">Boston</span><span class="title">Citations from the State Senate &amp; House <span>· FTC achievement</span></span><span class="cat">Civic</span></div>
+			<div class="irow"><span class="yr">2019</span><span class="yr">Boston</span><span class="title">Recognition from Lt. Gov. Karyn Polito <span>· STEM &amp; community outreach</span></span><span class="cat">Civic</span></div>
+			<div class="irow"><span class="yr">2021</span><span class="yr">MIT</span><span class="title">Honorable Mention &amp; Senate citation <span>· MSSEF</span></span><span class="cat">Science fair</span></div>
+			<div class="irow"><span class="yr">2021</span><span class="yr">Worcester</span><span class="title">1st place, Regional Science &amp; Engineering Fair <span>· haptic navigation</span></span><span class="cat">Science fair</span></div>
+			<div class="irow"><span class="yr">2025</span><span class="yr">PMI</span><span class="title">Project Management Professional (PMP)</span><span class="cat">Credential</span></div>
+		</div>
+	</main>
+</div>
+
+</body>
+</html>

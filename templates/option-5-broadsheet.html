@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muneeb Syed — Option 5 · Broadsheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+	:root { --paper:#f4f1e8; --ink:#1b1a17; --dim:#6c675c; --line:#c9c3b2; }
+	* { margin:0; padding:0; box-sizing:border-box; }
+	body { background:var(--paper); color:var(--ink); font-family:"Source Serif 4", Georgia, serif; line-height:1.55; font-size:1rem; }
+	a { color:inherit; }
+	a:hover { color:#8a2f1e; }
+	.sheet { max-width:74rem; margin:0 auto; padding:0 1.5rem; }
+	.small { font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
+
+	/* masthead */
+	.dateline { display:flex; justify-content:space-between; border-bottom:1px solid var(--ink); padding:.6rem 0; }
+	.masthead { text-align:center; padding:1.8rem 0 1.2rem; border-bottom:4px double var(--ink); }
+	.masthead h1 { font-family:"Playfair Display", serif; font-weight:900; font-size:clamp(2.8rem,8vw,5.8rem); letter-spacing:.01em; line-height:1; }
+	.masthead .motto { margin-top:.7rem; font-style:italic; color:var(--dim); font-size:.95rem; }
+	.navline { display:flex; justify-content:center; gap:2.5rem; padding:.55rem 0; border-bottom:1px solid var(--ink); flex-wrap:wrap; }
+	.navline a { font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; text-decoration:none; }
+
+	/* lead story */
+	.front { display:grid; grid-template-columns:5fr 4fr 3fr; gap:2.2rem; padding:2.2rem 0 2.6rem; border-bottom:1px solid var(--ink); }
+	.front .col-rule { border-right:1px solid var(--line); padding-right:2.2rem; }
+	.headline { font-family:"Playfair Display", serif; font-weight:800; font-size:clamp(1.9rem,3.6vw,3rem); line-height:1.06; letter-spacing:-.01em; }
+	.byline { margin:.9rem 0 1rem; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); }
+	.lead-copy p { margin-bottom:.9rem; text-align:justify; hyphens:auto; }
+	.lead-copy p:first-of-type::first-letter { font-family:"Playfair Display",serif; font-weight:900; font-size:3.4em; float:left; line-height:.82; padding-right:.09em; }
+	.photo img { width:100%; display:block; filter:grayscale(100%) contrast(1.06); }
+	.photo figcaption { font-size:.72rem; color:var(--dim); padding-top:.4rem; font-style:italic; }
+	.sidebar-head { font-family:"Playfair Display",serif; font-weight:800; font-size:1.05rem; border-bottom:2px solid var(--ink); padding-bottom:.35rem; margin-bottom:.8rem; }
+	.brief { padding:.7rem 0; border-bottom:1px solid var(--line); }
+	.brief b { font-weight:600; display:block; font-size:.92rem; line-height:1.35; }
+	.brief span { font-size:.78rem; color:var(--dim); font-style:italic; }
+
+	/* section: features */
+	.section-rule { display:flex; align-items:center; gap:1rem; padding:1.6rem 0 1.4rem; }
+	.section-rule h2 { font-family:"Playfair Display",serif; font-weight:800; font-size:1.25rem; letter-spacing:.02em; text-transform:uppercase; white-space:nowrap; }
+	.section-rule::before, .section-rule::after { content:""; height:1px; background:var(--ink); flex:1; }
+
+	.features { display:grid; grid-template-columns:repeat(3,1fr); gap:2.2rem; padding-bottom:2.4rem; border-bottom:1px solid var(--ink); }
+	.story img { width:100%; aspect-ratio:3/2; object-fit:cover; display:block; filter:grayscale(100%) contrast(1.06); }
+	.story h3 { font-family:"Playfair Display",serif; font-weight:800; font-size:1.3rem; line-height:1.15; margin:.7rem 0 .4rem; }
+	.story .kick { font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:#8a2f1e; font-weight:600; }
+	.story p { font-size:.92rem; text-align:justify; hyphens:auto; }
+	.story .cred { margin-top:.5rem; font-style:italic; font-size:.85rem; color:var(--dim); }
+
+	/* record block */
+	.record { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; padding:2.2rem 0; border-bottom:1px solid var(--ink); }
+	.ledger { width:100%; border-collapse:collapse; }
+	.ledger td { padding:.55rem 0; border-bottom:1px solid var(--line); vertical-align:baseline; }
+	.ledger td.yr { width:6.5rem; font-size:.78rem; color:var(--dim); font-variant-numeric:tabular-nums; }
+	.ledger b { font-weight:600; }
+	.ledger .org { display:block; font-style:italic; font-size:.85rem; color:var(--dim); }
+
+	/* footer */
+	.foot { text-align:center; padding:2.4rem 0 1.6rem; }
+	.foot .call { font-family:"Playfair Display",serif; font-weight:800; font-size:clamp(1.6rem,3.6vw,2.6rem); max-width:30ch; margin:0 auto; line-height:1.15; }
+	.foot .links { margin:1.4rem 0 2rem; display:flex; justify-content:center; gap:2.4rem; }
+	.foot .links a { font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; text-decoration:none; border-bottom:1px solid var(--ink); padding-bottom:.2rem; }
+	.foot .fine { border-top:4px double var(--ink); padding-top:.8rem; font-size:.7rem; color:var(--dim); letter-spacing:.1em; text-transform:uppercase; }
+
+	@media (max-width:900px){
+		.front { grid-template-columns:1fr; }
+		.front .col-rule { border-right:none; padding-right:0; }
+		.features { grid-template-columns:1fr; }
+		.record { grid-template-columns:1fr; }
+	}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+	<div class="dateline">
+		<span class="small">Vol. I — Shrewsbury, Massachusetts</span>
+		<span class="small">Est. 2001 · Free of charge</span>
+	</div>
+
+	<header class="masthead">
+		<h1>MUNEEB SYED</h1>
+		<div class="motto">“Machines, processes, and the teams that run them” — Engineer &amp; Project Manager</div>
+	</header>
+	<nav class="navline">
+		<a href="#lead">Front Page</a><a href="#work">Projects</a><a href="#record">The Record</a><a href="#contact">Correspondence</a>
+	</nav>
+
+	<div class="front" id="lead">
+		<div class="col-rule">
+			<h2 class="headline">Robotics captain turns process analyst; sparks, reportedly, still flying</h2>
+			<div class="byline">From our engineering desk</div>
+			<div class="lead-copy">
+				<p>Muneeb Syed — UConn Management &amp; Engineering for Manufacturing, class of 2025, and a certified Project Management Professional — has taken his toolkit from the robot pits to a global project management office, where he works as a business process analyst mapping how work actually gets done, region by region.</p>
+				<p>Sources confirm the pattern began early: captaining FTC team 12589, Pioneer Robotics, to the World Championships in Detroit; two summers of Amazon operations, where floor observations became cost-saving standard work; and two years running UConn’s OPIM Innovate emerging-tech lab, where monthly student visits rose 231 percent under his watch, aided by nine hands-on guides in drones, circuitry, and IoT.</p>
+				<p>Asked for the through-line, the subject cites the feeling of a complicated thing finally working — and declined to choose between the whiteboard, the spreadsheet, and the soldering iron.</p>
+			</div>
+		</div>
+		<figure class="photo">
+			<img src="../assets/img/sparks.jpg" alt="Muneeb Syed at the grinder, sparks flying">
+			<figcaption>The subject at his bench, mid-cut. Photo: staff.</figcaption>
+		</figure>
+		<div>
+			<div class="sidebar-head">In Brief</div>
+			<div class="brief"><b>Worlds, Detroit ’19: 12th seed, 1st in autonomous programming</b><span>FIRST Tech Challenge</span></div>
+			<div class="brief"><b>State House issues citations to local team</b><span>Mass. Senate &amp; House; Lt. Gov. Karyn Polito attending</span></div>
+			<div class="brief"><b>Lab visits up 231% at UConn’s Innovate lab</b><span>Nine new project guides credited</span></div>
+			<div class="brief"><b>PMP conferred</b><span>Project Management Institute</span></div>
+		</div>
+	</div>
+
+	<div class="section-rule" id="work"><h2>The Project Pages</h2></div>
+	<div class="features">
+		<article class="story">
+			<img src="../assets/img/craterbot.jpg" alt="CraterBot robot">
+			<span class="kick">Robotics</span>
+			<h3>Three seasons, three robots, one trip to Worlds</h3>
+			<p>Pioneer Robotics 12589 went from kit parts to custom Fusion 360 designs cut in-house. CraterBot took 12th at the World Championships with the top autonomous program in the field.</p>
+			<div class="cred">Citations from the Senate &amp; House of Representatives</div>
+		</article>
+		<article class="story">
+			<img src="../assets/img/wearable.jpg" alt="Wearable prototype">
+			<span class="kick">Internet of Things</span>
+			<h3>Wearable summons help when the wearer cannot</h3>
+			<p>Flame, gas, temperature, and pulse sensors feed an Arduino; when readings turn dangerous, a SIM808 module texts emergency contacts the wearer’s live GPS position. No phone required.</p>
+			<div class="cred">Honorable Mention, MSSEF at MIT; Senate citation</div>
+		</article>
+		<article class="story">
+			<img src="../assets/img/range.jpg" alt="Haptic navigation rig">
+			<span class="kick">Assistive Hardware</span>
+			<h3>Obstacles announce themselves through touch</h3>
+			<p>Five ultrasonic rangefinders worn at head, chest, and knee height convert distance to vibration — catching the overhanging sign a cane never finds.</p>
+			<div class="cred">1st, Worcester Regional; 2nd, MSSEF</div>
+		</article>
+		<article class="story">
+			<img src="../assets/img/arm.jpg" alt="Prosthetic arm test bench">
+			<span class="kick">Computer Vision</span>
+			<h3>Prosthetic arm takes orders by gesture</h3>
+			<p>A camera reads gestures from the user’s other arm and the prosthetic mirrors them — no electrodes, no surgery, nothing invasive. Camera in, servo motion out.</p>
+		</article>
+		<article class="story">
+			<img src="../assets/img/skystone.jpg" alt="SkyBot mid-match">
+			<span class="kick">Autonomy</span>
+			<h3>Racecar navigates by LiDAR at MIT program</h3>
+			<p>At Beaver Works Summer Institute, an autonomous RACECAR ran the track on LiDAR alone — an early study in the gap between simulation and the floor.</p>
+			<div class="cred">MIT Lincoln Laboratory, BWSI</div>
+		</article>
+		<article class="story">
+			<img src="../assets/img/touch-tomorrow.jpg" alt="Robot demonstration for children">
+			<span class="kick">Education</span>
+			<h3>Ten thousand visitors, two soccer robots, zero injuries</h3>
+			<p>Two years of demos at WPI’s Touch Tomorrow, three summers of a 60-hour robotics camp, a weekend FLL course — plus ongoing youth mentorship with Young Muslims.</p>
+		</article>
+	</div>
+
+	<div class="record" id="record">
+		<div>
+			<div class="sidebar-head">Employment Record</div>
+			<table class="ledger">
+				<tr><td class="yr">2025 —</td><td><b>Business Process Analyst, Global PMO</b><span class="org">Olympus Corporation of the Americas</span></td></tr>
+				<tr><td class="yr">2024, summer</td><td><b>Operations Intern</b><span class="org">Amazon</span></td></tr>
+				<tr><td class="yr">2022 – 2024</td><td><b>Lab Specialist, OPIM Innovate Lab</b><span class="org">UConn School of Business</span></td></tr>
+				<tr><td class="yr">2023, summer</td><td><b>Area Manager Intern</b><span class="org">Amazon</span></td></tr>
+			</table>
+		</div>
+		<div>
+			<div class="sidebar-head">Credentials &amp; Honors</div>
+			<table class="ledger">
+				<tr><td class="yr">2025</td><td><b>B.S., Management &amp; Engineering for Manufacturing</b><span class="org">University of Connecticut</span></td></tr>
+				<tr><td class="yr">2025</td><td><b>Project Management Professional (PMP)</b><span class="org">Project Management Institute</span></td></tr>
+				<tr><td class="yr">2019</td><td><b>1st, Autonomous Programming — FTC Worlds</b><span class="org">Detroit, Michigan</span></td></tr>
+				<tr><td class="yr">2019</td><td><b>Citations, Senate &amp; House; recognition, Lt. Gov. Polito</b><span class="org">Commonwealth of Massachusetts</span></td></tr>
+			</table>
+		</div>
+	</div>
+
+	<footer class="foot" id="contact">
+		<div class="small" style="margin-bottom:.8rem;">Correspondence</div>
+		<div class="call">Letters, tips, and interesting problems are received with gratitude.</div>
+		<div class="links">
+			<a href="mailto:muneeb.syed@youngmuslims.com">Email</a>
+			<a href="https://www.linkedin.com/in/muneeb1syed/">LinkedIn</a>
+			<a href="https://github.com/muneeb1syed">GitHub</a>
+		</div>
+		<div class="fine">© 2026 Muneeb Syed · Printed on recycled pixels · Made in Massachusetts</div>
+	</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muneeb Syed — Option 3 · Magazine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+	:root { --bg:#0e0d0b; --cream:#f2ede3; --sand:#cfc6b4; --gold:#c98f2d; }
+	* { margin:0; padding:0; box-sizing:border-box; }
+	body { background:var(--bg); color:var(--cream); font-family:"Archivo", system-ui, sans-serif; line-height:1.6; }
+	a { color:inherit; text-decoration:none; }
+	.serif { font-family:"Fraunces", Georgia, serif; }
+	.kick { font-size:.68rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); }
+
+	/* hero */
+	.cover { position:relative; min-height:100vh; display:flex; flex-direction:column; overflow:hidden; }
+	.cover img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 52%; opacity:.55; }
+	.cover::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,13,11,.35) 0%, rgba(14,13,11,.05) 40%, rgba(14,13,11,.88) 88%); }
+	.cover > * { position:relative; z-index:2; }
+	.topbar { display:flex; justify-content:space-between; align-items:center; padding:1.4rem 2rem; }
+	.topbar .brand { font-family:"Fraunces",serif; font-style:italic; font-size:1.2rem; }
+	.topbar nav { display:flex; gap:1.8rem; }
+	.topbar nav a { font-size:.7rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--sand); }
+	.topbar nav a:hover { color:var(--gold); }
+	.cover-main { margin-top:auto; padding:0 2rem 3.5rem; max-width:70rem; }
+	.cover-main .kick { display:block; margin-bottom:1rem; }
+	.cover h1 { font-family:"Fraunces",serif; font-weight:380; font-size:clamp(3rem,8.5vw,7.5rem); line-height:.98; letter-spacing:-.02em; }
+	.cover h1 em { font-style:italic; color:var(--gold); }
+	.cover .dek { margin-top:1.6rem; max-width:52ch; color:var(--sand); font-size:1.05rem; }
+	.cover .scroll { margin-top:2.2rem; font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; color:var(--sand); }
+
+	.container { max-width:76rem; margin:0 auto; padding:0 2rem; }
+
+	/* feature spread */
+	.spread { padding:6rem 0; }
+	.spread-head { max-width:60rem; margin-bottom:3.5rem; }
+	.spread-head h2 { font-family:"Fraunces",serif; font-weight:340; font-size:clamp(2.2rem,5vw,4rem); line-height:1.05; margin-top:.9rem; }
+	.spread-head h2 em { font-style:italic; color:var(--gold); }
+
+	.feature { display:grid; grid-template-columns:7fr 5fr; gap:4rem; align-items:end; margin-bottom:5.5rem; }
+	.feature.rev { grid-template-columns:5fr 7fr; }
+	.feature.rev .txt { order:-1; }
+	.feature img { width:100%; display:block; }
+	.feature .cap { font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--sand); margin-top:.7rem; }
+	.feature h3 { font-family:"Fraunces",serif; font-weight:400; font-size:clamp(1.7rem,3vw,2.6rem); line-height:1.08; margin:.8rem 0 1rem; }
+	.feature p { color:var(--sand); max-width:46ch; }
+	.feature .laurel { margin-top:1.2rem; font-family:"Fraunces",serif; font-style:italic; color:var(--gold); font-size:1rem; }
+
+	/* pull quote band */
+	.band { border-top:1px solid #2a2823; border-bottom:1px solid #2a2823; padding:5rem 0; text-align:center; }
+	.band blockquote { font-family:"Fraunces",serif; font-style:italic; font-weight:340; font-size:clamp(1.8rem,4vw,3.2rem); line-height:1.2; max-width:26ch; margin:0 auto; }
+	.band .who { margin-top:1.4rem; font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; color:var(--sand); }
+
+	/* CV columns */
+	.cv { padding:6rem 0; display:grid; grid-template-columns:1fr 1fr; gap:5rem; }
+	.cv h2 { font-family:"Fraunces",serif; font-weight:380; font-size:2rem; margin-bottom:2rem; }
+	.cv-item { padding:1.2rem 0; border-top:1px solid #2a2823; }
+	.cv-item .yr { font-size:.68rem; letter-spacing:.18em; color:var(--gold); text-transform:uppercase; }
+	.cv-item b { display:block; font-size:1.05rem; font-weight:600; margin-top:.25rem; }
+	.cv-item span { color:var(--sand); font-size:.9rem; }
+
+	/* gallery strip */
+	.gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; padding-bottom:6rem; }
+	.gallery figure { position:relative; }
+	.gallery img { width:100%; aspect-ratio:4/5; object-fit:cover; display:block; }
+	.gallery figcaption { position:absolute; left:.8rem; bottom:.7rem; right:.8rem; font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.8); }
+
+	/* footer */
+	footer { border-top:1px solid #2a2823; padding:5rem 0 2rem; }
+	footer .container { display:flex; flex-direction:column; }
+	footer h2 { font-family:"Fraunces",serif; font-weight:340; font-size:clamp(2.5rem,7vw,5.5rem); line-height:1; letter-spacing:-.02em; max-width:16ch; }
+	footer h2 em { font-style:italic; color:var(--gold); }
+	.f-links { display:flex; gap:2.5rem; margin:2.5rem 0 4rem; }
+	.f-links a { font-size:.7rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--sand); border-bottom:1px solid var(--gold); padding-bottom:.3rem; }
+	.f-links a:hover { color:var(--gold); }
+	.f-base { display:flex; justify-content:space-between; font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:#6d685c; flex-wrap:wrap; gap:.6rem; }
+
+	@media (max-width:900px){
+		.topbar { padding:1.1rem 1.2rem; }
+		.topbar nav { display:none; }
+		.cover-main { padding:0 1.2rem 2.5rem; }
+		.container { padding:0 1.2rem; }
+		.feature, .feature.rev { grid-template-columns:1fr; gap:1.6rem; }
+		.feature.rev .txt { order:0; }
+		.cv { grid-template-columns:1fr; gap:3rem; padding:4rem 0; }
+		.gallery { grid-template-columns:1fr; }
+		.gallery img { aspect-ratio:3/2; }
+	}
+</style>
+</head>
+<body>
+
+<div class="cover" id="top">
+	<img class="bg" src="../assets/img/sparks.jpg" alt="">
+	<div class="topbar">
+		<a class="brand" href="#top">Muneeb Syed</a>
+		<nav><a href="#work">Work</a><a href="#cv">Experience</a><a href="#contact">Contact</a></nav>
+	</div>
+	<div class="cover-main">
+		<span class="kick">Engineer &amp; Project Manager · Massachusetts</span>
+		<h1>Sparks first,<br><em>spreadsheets</em> second.</h1>
+		<p class="dek">From captaining a World-Championship robotics team to running process for a global PMO — UConn MEM ’25, PMP, and a decade of building things that have to work off the page.</p>
+		<span class="scroll">Scroll ↓</span>
+	</div>
+</div>
+
+<section class="spread" id="work">
+	<div class="container">
+		<div class="spread-head">
+			<span class="kick">Selected Work</span>
+			<h2>Ten years of shipped hardware, from <em>crater robots</em> to wearables that call for help.</h2>
+		</div>
+
+		<article class="feature">
+			<div>
+				<img src="../assets/img/craterbot.jpg" alt="CraterBot lit in red">
+				<div class="cap">CraterBot · mecanum drive, gravity sorter, 32-lb lift</div>
+			</div>
+			<div class="txt">
+				<span class="kick">FIRST Tech Challenge · Captain, 2018–21</span>
+				<h3>Pioneer Robotics 12589</h3>
+				<p>Three seasons, three robots, and a run from Massachusetts qualifiers to the World Championships in Detroit. Joined as a builder, finished as captain — owning the build schedule, the engineering notebook, and a dozen teenagers on deadline.</p>
+				<p class="laurel">12th seed at Worlds · 1st in autonomous programming · citations from the State Senate &amp; House</p>
+			</div>
+		</article>
+
+		<article class="feature rev">
+			<div>
+				<img src="../assets/img/wearable.jpg" alt="Wearable prototype on the bench">
+				<div class="cap">Arduino Nano · SIM808 GPS/GSM · flame, gas, pulse sensors</div>
+			</div>
+			<div class="txt">
+				<span class="kick">IoT · State Science Fair at MIT</span>
+				<h3>A wearable that calls for help when you can’t</h3>
+				<p>The slowest part of an emergency is being found. This wearable watches for fire, gas, extreme heat, and abnormal vitals — then texts emergency contacts the wearer’s live GPS position. No phone required.</p>
+				<p class="laurel">Honorable Mention, MSSEF · Massachusetts Senate citation</p>
+			</div>
+		</article>
+
+		<article class="feature">
+			<div>
+				<img src="../assets/img/range.jpg" alt="Haptic rig strapped to the body">
+				<div class="cap">Five ultrasonic sensors · head, chest &amp; knee height</div>
+			</div>
+			<div class="txt">
+				<span class="kick">Assistive Hardware</span>
+				<h3>Navigation you can feel</h3>
+				<p>A cane finds what’s at your feet, not the sign at head height. Body-worn rangefinders translate distance into vibration so obstacles announce themselves before contact.</p>
+				<p class="laurel">1st, Worcester Regional Fair · 2nd, MSSEF</p>
+			</div>
+		</article>
+
+		<article class="feature rev">
+			<div>
+				<img src="../assets/img/skystone.jpg" alt="SkyBot at speed on the field">
+				<div class="cap">SkyBot, 2019–20 · twin 52-inch linear slides</div>
+			</div>
+			<div class="txt">
+				<span class="kick">Autonomy · MIT Beaver Works</span>
+				<h3>Racing without a driver</h3>
+				<p>At MIT’s Beaver Works Summer Institute, an autonomous racecar that navigated by LiDAR — a first serious lesson in the distance between “works in simulation” and works on the floor. Roughly where the career has lived since.</p>
+			</div>
+		</article>
+	</div>
+</section>
+
+<div class="band">
+	<div class="container">
+		<blockquote>“The best part of CAD is that it takes the guesswork out. The best part of the shop is that it puts some back in.”</blockquote>
+		<div class="who">M. Syed — from the workshop</div>
+	</div>
+</div>
+
+<section class="cv" id="cv">
+	<div class="container" style="display:contents;">
+		<div>
+			<h2>Experience</h2>
+			<div class="cv-item"><span class="yr">2025 — Present</span><b>Business Process Analyst, Global PMO</b><span>Olympus Corporation of the Americas</span></div>
+			<div class="cv-item"><span class="yr">Summer 2024</span><b>Operations Intern</b><span>Amazon — floor-level cost-saving solutions</span></div>
+			<div class="cv-item"><span class="yr">2022 — 2024</span><b>Lab Specialist, OPIM Innovate Lab</b><span>UConn School of Business — visits up 231%, nine project guides</span></div>
+			<div class="cv-item"><span class="yr">Summer 2023</span><b>Area Manager Intern</b><span>Amazon — live fulfillment floor</span></div>
+		</div>
+		<div>
+			<h2>Honors &amp; Credentials</h2>
+			<div class="cv-item"><span class="yr">Commonwealth of MA</span><b>Senate &amp; House citations; recognition from Lt. Gov. Karyn Polito</b><span>FTC achievement · STEM outreach</span></div>
+			<div class="cv-item"><span class="yr">Detroit, 2019</span><b>1st in Autonomous Programming · 12th seed</b><span>FTC World Championships</span></div>
+			<div class="cv-item"><span class="yr">MIT</span><b>Honorable Mention, MSSEF</b><span>plus 1st place, Worcester Regional Fair</span></div>
+			<div class="cv-item"><span class="yr">PMI</span><b>Project Management Professional (PMP)</b><span>UConn MEM ’25 — B.S. Management &amp; Engineering for Manufacturing</span></div>
+		</div>
+	</div>
+</section>
+
+<div class="container">
+	<div class="spread-head" style="margin-bottom:2rem;">
+		<span class="kick">Teaching &amp; Outreach</span>
+	</div>
+	<div class="gallery">
+		<figure><img src="../assets/img/touch-tomorrow.jpg" alt="Robot demo for children"><figcaption>Touch Tomorrow, WPI — ten thousand visitors</figcaption></figure>
+		<figure><img src="../assets/img/camp.jpg" alt="Summer camp bridge testing"><figcaption>Robotics summer camp, three summers running</figcaption></figure>
+		<figure><img src="../assets/img/robot-class.jpg" alt="Teaching at the whiteboard"><figcaption>Weekend FLL course + Young Muslims mentorship</figcaption></figure>
+	</div>
+</div>
+
+<footer id="contact">
+	<div class="container">
+		<span class="kick">Contact</span>
+		<h2 style="margin-top:1rem;">Make something <em>worth grinding</em> for.</h2>
+		<div class="f-links">
+			<a href="mailto:muneeb.syed@youngmuslims.com">Email</a>
+			<a href="https://www.linkedin.com/in/muneeb1syed/">LinkedIn</a>
+			<a href="https://github.com/muneeb1syed">GitHub</a>
+		</div>
+		<div class="f-base"><span>© 2026 Muneeb Syed</span><span>Fraunces &amp; Archivo · Made in Massachusetts</span></div>
+	</div>
+</footer>
+
+</body>
+</html>
