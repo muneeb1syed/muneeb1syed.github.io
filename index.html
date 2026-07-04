@@ -1,601 +1,375 @@
-<!DOCTYPE HTML>
-<!--
-	Read Only by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Muneeb Syed Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Muneeb Syed — Engineer &amp; Project Manager</title>
+	<meta name="description" content="Muneeb Syed is an engineer and project manager (UConn MEM ’25, PMP). Robotics, operations, and process work — from FTC World Championships to a global PMO.">
+	<meta property="og:title" content="Muneeb Syed — Engineer &amp; Project Manager">
+	<meta property="og:description" content="Robotics, operations, and process work — from FTC World Championships to a global PMO.">
+	<meta property="og:image" content="assets/img/portrait.jpg">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f6f3ec'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%231c1a15'%3EMS%3C/text%3E%3C/svg%3E">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--paper: #f6f3ec;
+			--ink: #1c1a15;
+			--muted: #6f6a5e;
+			--rule: #d9d3c4;
+			--accent: #9c3a28;
+			--serif: "Newsreader", Georgia, "Times New Roman", serif;
+			--mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+		}
+		* { margin: 0; padding: 0; box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			background: var(--paper);
+			color: var(--ink);
+			font-family: var(--serif);
+			font-size: 1.125rem;
+			line-height: 1.6;
+			font-weight: 400;
+			-webkit-font-smoothing: antialiased;
+		}
+		.wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
 
+		a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--rule); transition: text-decoration-color .15s ease, color .15s ease; }
+		a:hover { text-decoration-color: var(--accent); color: var(--accent); }
 
-		<!-- Header -->
-			<section id="header">
-				<header>
-					<span class="image avatar"><img src="images/Selfie/img 6 cropped .png" alt="" /></span>
-					<h1 id="logo"><a href="#">Muneeb Syed</a></h1>
-					<p>Robotics and Engineering Enthusiast!</p>
-				</header>
-				<nav id="nav">
-					<ul>
-						<li><a href="#one" class="active">Who I Am</a></li>
-						<li><a href="#two">Things I Can Do</a></li>
-						<li><a href="#three">A Few Accomplishments</a></li>
-						<li><a href="#four"> Recent Projects</a></li>
-						<li><a href="#five"> Activities</a></li>
-					</ul>
-				</nav>
-				<footer>
-					<ul class="icons">
-					<!--	<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-						<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-						<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-						<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
-						<li><a href="#" class="icon solid fa-envelope"><span class="label">Email</span></a></li> -->
+		.label {
+			font-family: var(--mono);
+			font-size: .72rem;
+			letter-spacing: .14em;
+			text-transform: uppercase;
+			color: var(--muted);
+		}
+		.fig {
+			font-family: var(--mono);
+			font-size: .72rem;
+			line-height: 1.5;
+			color: var(--muted);
+			margin-top: .6rem;
+		}
+		.fig em { font-style: normal; color: var(--ink); }
 
-					</ul>
-				</footer>
-			</section>
+		/* ---------- header ---------- */
+		header.site {
+			border-bottom: 1px solid var(--rule);
+			padding: 1.1rem 0;
+		}
+		header.site .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+		.wordmark { font-family: var(--mono); font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; }
+		nav.top { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+		nav.top a { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+		nav.top a:hover { color: var(--accent); }
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+		/* ---------- hero ---------- */
+		.hero { padding: 4.5rem 0 4rem; }
+		.hero-grid { display: grid; grid-template-columns: 7fr 4fr; gap: 3.5rem; align-items: start; }
+		h1 {
+			font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+			font-weight: 460;
+			line-height: 1.08;
+			letter-spacing: -.015em;
+			max-width: 18ch;
+		}
+		h1 em { font-style: italic; font-weight: 420; color: var(--accent); }
+		.hero .intro { margin-top: 1.8rem; max-width: 54ch; font-size: 1.2rem; }
+		.hero .intro + .intro { margin-top: 1rem; }
+		.facts { margin-top: 2.4rem; border-top: 1px solid var(--rule); }
+		.facts div { display: flex; gap: 1.2rem; padding: .55rem 0; border-bottom: 1px solid var(--rule); font-size: .95rem; }
+		.facts dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); width: 8.5rem; flex-shrink: 0; padding-top: .3rem; }
+		.facts dd { margin: 0; }
+		.portrait img { width: 100%; height: auto; display: block; filter: saturate(.92); }
 
-				<!-- Main -->
-					<div id="main">
+		/* ---------- sections ---------- */
+		section.block { border-top: 1px solid var(--ink); padding: 3.2rem 0 4.2rem; }
+		.section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2.6rem; gap: 1rem; }
+		h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 480; letter-spacing: -.01em; line-height: 1.2; }
+		.section-head .no { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; color: var(--muted); }
 
-						<!-- One -->
-							<section id="one">
-								<div class="image main" data-position="center">
-									<img src="images/Banners/banner with upside down V.png" alt="" />
-								</div>
-								<div class="container">
-									
-									<header class="major">
-										<h2>Who I Am</h2>
-										<!--<p>Line 1</p>-->
-									</header>
-									<p>I'm a senior specializing in Engineering and Management offering skills in strategic direction and planning. Currently seeking opportunities in the tech and engineering sectors, my passion resides at the crossroads of groundbreaking tech and impactful leadership. This is exemplified by my tenure as Team Captain of the 2-time world championship FTC Robotics Team, 12589 Pioneer Robotics. My hands-on experience encompasses hobbyist electronics, CAD modeling, and devising operational solutions at Amazon, where I leveraged my management expertise to implement significant cost-saving strategies. Recognized by the Lieutenant Governor of Massachusetts for outstanding STEM contributions and community outreach, I am dedicated to fostering collaboration, continuous learning, and proactive problem-solving.</p>
-								</div>
-								
-							</section>
+		/* experience table */
+		.xp { border-top: 1px solid var(--rule); }
+		.xp-row { display: grid; grid-template-columns: 10rem 1fr 1.4fr; gap: 2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+		.xp-row .when { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; color: var(--muted); padding-top: .45rem; }
+		.xp-row h3 { font-size: 1.25rem; font-weight: 520; line-height: 1.3; }
+		.xp-row .org { font-style: italic; color: var(--muted); margin-top: .15rem; }
+		.xp-row p { font-size: 1.02rem; color: #3a372f; }
 
-						<!-- Two -->
-							<section id="two">
-								<div class="container">
-									<h3>Things I Can Do</h3>
-									<!--<p>Over the past few years, I have picked up skills through my engagements on my highschool FTC team as well as particiaption in the Massachusets State Science Fair</p> -->
-									<ul class="feature-icons">
-										<li class="icon solid fa-code"> Create Projects with Java and C++ </li>
-										<li class="icon solid fa-comment-alt">Strong Public Speaker</li>
-										<li class="icon solid fa-cubes">Use Fusion 360 for Design and Assembly</li>
-										
-										
-										<li class="icon solid fa-users">Project Leadership for Mid-size Teams  </li>
-										<li class="icon solid fa-bolt">Proficiency with Arduino/Raspberry Pi and Other Hobbyist Electronics</li>
-										<li class="icon solid fa-book">Use Microsoft/Google Suite as well as Gann Charts to organize team projects</li>
-										
-									</ul>
-								</div>
-							</section>
+		/* projects */
+		.project { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; padding: 2.6rem 0; border-bottom: 1px solid var(--rule); }
+		.project:last-child { border-bottom: none; padding-bottom: 0; }
+		.project img { width: 100%; height: auto; display: block; }
+		.project h3 { font-size: 1.6rem; font-weight: 500; line-height: 1.2; max-width: 22ch; }
+		.project .meta { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .9rem; }
+		.project p { margin-top: 1rem; font-size: 1.05rem; color: #33302a; max-width: 52ch; }
+		.project .laurels { margin-top: 1.2rem; padding-left: 1.1rem; border-left: 2px solid var(--accent); font-style: italic; font-size: .98rem; color: var(--muted); max-width: 48ch; }
+		.project.flip .media { order: 2; }
 
-						<!-- Three -->
-							<section id="three">
-								<div class="container">
-									<h3>A Few Accomplishments</h3>
-									<p>Below are a few accolades that I have received over the last few years<br><b>Click on them to see learn more!</b>	</p> 
-									
-									<div class="features">
-										<article>
-											<a href="Robotics.html" class="image"><img src="images/Robotics/Robotics group crop.jpg" alt="" /></a>
-											<div class="inner">
-												<h4><a href="Robotics.html">Massachusetts FTC State Champions + 12th place at World Championships<br> </a></h4>
-												<p>My High School Robotics Team, Pioneer Robotics, is part of the FIRST Tech Challenge and has travelled to Detroit, Michigan for the World Championship Competition.  </p>
-											</div>
-										</article>
-										<article>
-											<a href="Wearable.html#three" class="image"><img src="images/Wearable/State Science Fair Poster.png" alt="" /></a>
-											<div class="inner">
-												<h4><a href="Wearable.html#three"> Honarable Mentions at Massachusetts State Science and Engineering Fair + Citation from State Senate</a></h4>
-												<p>My partner, Saad Mufti, and I created a project for the MSSEF competition held at MIT. We received recognition by the competition judges and the State Senate for our work.</p>
-											</div>
-										</article>
-										
-										<article>
-											<a href="Robotics.html#two" class="image"><img src="images/pic4.jpg" alt="" /></a>
-											<div class="inner">
-												<h4><a href="Robotics.html#two">Received Citation from State Senate and House of Representatives For Accomplishments in FTC </a></h4>
-												<p>Due to our accomplishments in the Massachusetts State FTC Competition, we were invited by the State House to receive Citations From the State Senate and House of Representatives. We met with Senator Mike O. Moore, Lieutenant Governor Karen Polito and Worcester State Representative Hannah Kane </p>
-											</div>
-										</article>
-									</div>
+		/* full-bleed photo break */
+		.break { border-top: 1px solid var(--ink); }
+		.break .inner { display: grid; grid-template-columns: 1fr 1fr; }
+		.break img { width: 100%; height: 100%; max-height: 34rem; object-fit: cover; object-position: center 30%; display: block; }
+		.break .side { padding: 3rem 3rem 3rem 3.5rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.2rem; }
+		.break blockquote { font-size: clamp(1.3rem, 2.2vw, 1.8rem); font-style: italic; font-weight: 420; line-height: 1.35; max-width: 24ch; }
 
-									
-								</div>
-							</section>
-							
-							<!--Projects : Four -->
-							<section id="four">
-								<div class="container">
-									<h3>Projects</h3>
-									<p>Below are some of the projects I have done, they are divided into 2 themes, Woodworking and Electronics.<b> Click on them to learn more or see a demonstration!</b> </p>
-									<div class="features">
-										<article>
-											<a href="Shelf.html" class="image"><img src="images/Shelf/Shelf C.gif" alt="Wooden Shelf Render in CAD" /></a>
-											<div class="inner">
-												<h4><a href="Shelf.html">Making A Workbench With CAD</a></h4>
-												<p>I made this workbench to be an extension for my desk, I designed it to hold heavy weight at the top and be easily stored underneath my desk when not in use.
-												<br> <b>CAD files And Blueprints Included!</b>. </p>
-											</div>
-										</article>
-										<article>
-											<a class="image"><img src="images/Arm/Arm.jpg" alt="" /></a>
-											<div class="inner">
-												<h4>A Prosthetic Arm With A Contactless Control System</a></h4>
-												<p>I created a prosthetic arm capable of movement controlled through gestures made by a user's arm. These gestures are registered using computer vision in a non-invasive manner</p>
-											</div>
-										</article>
-										<article>
-											<a href="Range.html" class="image"><img src="images/Range/Range index landscape.jpeg" alt="" /></a>
-											<div class="inner">
-												<h4><a href="Range.html">Detecting the Environment for Visually Impaired Individuals</a></h4>
-												
-													<p>One of my early Arduino projects was to create a device that detected obstacles in the environment. Using haptic feedback, the user is be alerted to their surroundings. This device would be most helpful to individuals with visual impairment<br> <b>Fritzing Diagram and Program Files Included!</b></p>
-											</div>
-										</article>
-										<article>
-											<a href="Wearable.html" class="image"><img src="images/Wearable/wearable pic 1.jpeg" alt="Wearable Image" /></a>
-											<div class="inner">
-												<h4><a href="Wearable.html">Harnessing IoT to Autonomously Alert Emergency Services</a> </h4>
-												<p>Designing a small wearable capable of instantaneously alerting medical personnel when the wearer is in a state of critical health. 
-													<br> <b>Fritzing Diagram and Program Files Included!</b></p>
-											</div>
-										</article>
-										<article>
-											<a href="Mirror.html" class="image"><img src="images/Mirror/Mirror.gif" alt="Mirror" /></a>
-											<div class="inner">
-											
-											
-												<h4><a href="Mirror.html">Creating an Infinty Mirror </a></h4>
-												<p>I made a fun little aesthetic project that made use of LED lights and mirrors to create an "infinity illusion" 
-													<br><b>CAD files And Blueprints Included!</b>
-													</p>
-											</div>
-										</article>
-										<!---
-										<article>
-											<a href="MSA Connect.html" class="image"><img src="images/MSA Connect/MSA Logojfif.jfif" alt="MSA Connecticut" /></a>
-											<div class="inner">
-											
-												<h4><a href="MSA Connect.html">The MSA Connect</a></h4>
-												<p> A site that connect members of the MSA by providing info on students in their classes
-													</p>
-											</div>
-										</article>
-										-->
-									</div>
-								</div>
-							</section>
+		/* teaching strip */
+		.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.4rem; }
+		.strip figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+		.teach-lead { max-width: 62ch; font-size: 1.1rem; }
+		.teach-lead + .teach-lead { margin-top: 1rem; }
 
-						<!-- five -->
-						<section id="five">
-							<div class="container">
-								<h3>Activities</h3>
-								<p>These are some of the activities and events I have participated in or presented at.<br> <b>Click on them to learn more!</b></p>
-								<div class="features">
-									<article>
-										<a href="Touch Tomorrow.html" class="image"><img src="images/touch/arden hall.jpg" alt="" /></a>
-										<div class="inner">
-											<h4> <a href="Touch Tomorrow.html">WPI Touch Tomorrow Event Presentor <br>2018, 2019</a></h4>
-											<p>I helped to create an engaging exhibition for young kids to learn and play with robots.</p>
-										</div>
-									</article>
-									<!--
-									<article>
-										<a href="#" class="image"><img src="images/pic01.jpg" alt="" /></a>
-										<div class="inner">
-											<h4>Internship at Worcester Islamic Center</h4>
-											<p> </p>
-										</div>
-									</article>
-									-->
-									<article>
-										<a href="Robotics Course.html" class="image"><img src="images/Robot Class/Image 1 cropped .jpeg" alt="" /></a>
-										<div class="inner">
-											<h4><a href="Robotics Course.html">Robotics Course Teacher</a></h4>
-											<p>I taught a FLL robotics course to Middle School students, Using the NXT and EV3 platforms in a course I created and executed.
-											<br>
-											<b>Building Instructions Included!</b>
-											</p>
-										</div>
-									</article>
-									<!--
-									<article>
-										<a href="Thanksgiving Speech.html" class="image"><img src="images/Speech/Thanksgiving Speech Still.png" alt="" /></a>
-										<div class="inner">
-											<h4><a href="Thanksgiving Speech.html">Interfaith Thanksgiving Speech</a></h4>
-											<p>At the Saint Johns Interfaith Prayer service, I gave a reflection on how my religion shows unity for all people and pushes me to strive for equality
-												<br><b>Click to watch the recording!</b>
-											</p>
-										</div>
-									</article>
-									-->
-									<article>
-										<a href="Summer Camp.html" class="image"><img src="images/Camp/camp 4 crop.jpg" alt="" /></a>
-										<div class="inner">
-											<h4> <a href="Summer Camp.html">Robotics Summer Camps 2018, 2019, 2020</a></h4>
-											<p>I created and led the Saint John's Robotics Summer Camp. Aimed at middle schoolers, this camp taught students how to use 3D Printers, CNC Machines, Laser cutters and general lab equipment in a 60 hour course
-												<br><b> Schedule and course material included!</b>
-											</p>
-										</div>
-									</article>
-									<article>
-										<a  class="image"><img src="images/MIT/Certificate.jpg" alt="" /></a>
-										<div class="inner">
-											<h4> Participated in the MIT BeaverWorks Course</a></h4>
-											<p>I joined MIT's Beaver Works program at Lincoln Laboratories. My specific course was on developing an Autonomous Racecar that would navigate a track using LiDAR sensors							
-											</p>
-										</div>
-									</article>
-									
-								</div>
+		/* recognition */
+		ol.honors { list-style: none; counter-reset: honor; border-top: 1px solid var(--rule); max-width: 56rem; }
+		ol.honors li { counter-increment: honor; display: flex; gap: 1.6rem; padding: 1.05rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+		ol.honors li::before { content: counter(honor, decimal-leading-zero); font-family: var(--mono); font-size: .72rem; color: var(--accent); flex-shrink: 0; }
+		ol.honors .who { display: block; font-style: italic; color: var(--muted); font-size: .95rem; }
 
-						<!-- Five -->
-						<!--
-							<section id="five">
-								<div class="container">
-									<h3>Elements</h3>
+		/* contact / footer */
+		footer.site { border-top: 1px solid var(--ink); padding: 4rem 0 2.5rem; }
+		footer.site h2 { font-size: clamp(2rem, 4vw, 3rem); max-width: 26ch; font-weight: 460; line-height: 1.25; }
+		.contact-links { margin: 2rem 0 4rem; display: flex; gap: 2.5rem; flex-wrap: wrap; }
+		.contact-links a { font-family: var(--mono); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+		.colophon { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--rule); padding-top: 1.2rem; font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; color: var(--muted); }
 
-									<section>
-										<h4>Text</h4>
-										<p>This is <b>bold</b> and this is <strong>strong</strong>. This is <i>italic</i> and this is <em>emphasized</em>.
-										This is <sup>superscript</sup> text and this is <sub>subscript</sub> text.
-										This is <u>underlined</u> and this is code: <code>for (;;) { ... }</code>. Finally, <a href="#">this is a link</a>.</p>
-										<hr />
-										<header>
-											<h4>Heading with a Subtitle</h4>
-											<p>Lorem ipsum dolor sit amet nullam id egestas urna aliquam</p>
-										</header>
-										<p>Nunc lacinia ante nunc ac lobortis. Interdum adipiscing gravida odio porttitor sem non mi integer non faucibus ornare mi ut ante amet placerat aliquet. Volutpat eu sed ante lacinia sapien lorem accumsan varius montes viverra nibh in adipiscing blandit tempus accumsan.</p>
-										<header>
-											<h5>Heading with a Subtitle</h5>
-											<p>Lorem ipsum dolor sit amet nullam id egestas urna aliquam</p>
-										</header>
-										<p>Nunc lacinia ante nunc ac lobortis. Interdum adipiscing gravida odio porttitor sem non mi integer non faucibus ornare mi ut ante amet placerat aliquet. Volutpat eu sed ante lacinia sapien lorem accumsan varius montes viverra nibh in adipiscing blandit tempus accumsan.</p>
-										<hr />
-										<h2>Heading Level 2</h2>
-										<h3>Heading Level 3</h3>
-										<h4>Heading Level 4</h4>
-										<h5>Heading Level 5</h5>
-										<h6>Heading Level 6</h6>
-										<hr />
-										<h5>Blockquote</h5>
-										<blockquote>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan faucibus. Vestibulum ante ipsum primis in faucibus lorem ipsum dolor sit amet nullam adipiscing eu felis.</blockquote>
-										<h5>Preformatted</h5>
-										<pre><code>i = 0;
+		@media (max-width: 860px) {
+			.hero { padding: 3rem 0; }
+			.hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+			.portrait { max-width: 24rem; }
+			.xp-row { grid-template-columns: 1fr; gap: .4rem; padding: 1.3rem 0; }
+			.project, .project.flip { grid-template-columns: 1fr; gap: 1.4rem; }
+			.project.flip .media { order: 0; }
+			.break .inner { grid-template-columns: 1fr; }
+			.break .side { padding: 2rem 1.5rem; }
+			.strip { grid-template-columns: 1fr; }
+			.strip figure img { aspect-ratio: 3 / 2; }
+		}
+	</style>
+</head>
+<body>
 
-while (!deck.isInOrder()) {
-    print 'Iteration ' + i;
-    deck.shuffle();
-    i++;
-}
+<header class="site">
+	<div class="wrap">
+		<a class="wordmark" href="#top">Muneeb&nbsp;Syed</a>
+		<nav class="top">
+			<a href="#experience">Experience</a>
+			<a href="#work">Selected&nbsp;Work</a>
+			<a href="#teaching">Teaching</a>
+			<a href="#recognition">Recognition</a>
+			<a href="#contact">Contact</a>
+		</nav>
+	</div>
+</header>
 
-print 'It took ' + i + ' iterations to sort the deck.';</code></pre>
-									</section>
+<main id="top">
 
-									<section>
-										<h4>Lists</h4>
-										<div class="row">
-											<div class="col-6 col-12-xsmall">
-												<h5>Unordered</h5>
-												<ul>
-													<li>Dolor pulvinar etiam magna etiam.</li>
-													<li>Sagittis adipiscing lorem eleifend.</li>
-													<li>Felis enim feugiat dolore viverra.</li>
-												</ul>
-												<h5>Alternate</h5>
-												<ul class="alt">
-													<li>Dolor pulvinar etiam magna etiam.</li>
-													<li>Sagittis adipiscing lorem eleifend.</li>
-													<li>Felis enim feugiat dolore viverra.</li>
-												</ul>
-											</div>
-											<div class="col-6 col-12-xsmall">
-												<h5>Ordered</h5>
-												<ol>
-													<li>Dolor pulvinar etiam magna etiam.</li>
-													<li>Etiam vel felis at lorem sed viverra.</li>
-													<li>Felis enim feugiat dolore viverra.</li>
-													<li>Dolor pulvinar etiam magna etiam.</li>
-													<li>Etiam vel felis at lorem sed viverra.</li>
-													<li>Felis enim feugiat dolore viverra.</li>
-												</ol>
-												<h5>Icons</h5>
-												<ul class="icons">
-													<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-													<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-													<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-													<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
-													<li><a href="#" class="icon brands fa-dribbble"><span class="label">Dribbble</span></a></li>
-													<li><a href="#" class="icon brands fa-tumblr"><span class="label">Tumblr</span></a></li>
-												</ul>
-											</div>
-										</div>
-										<h5>Actions</h5>
-										<ul class="actions">
-											<li><a href="#" class="button primary">Default</a></li>
-											<li><a href="#" class="button">Default</a></li>
-											<li><a href="#" class="button alt">Default</a></li>
-										</ul>
-										<ul class="actions small">
-											<li><a href="#" class="button primary small">Small</a></li>
-											<li><a href="#" class="button small">Small</a></li>
-											<li><a href="#" class="button alt small">Small</a></li>
-										</ul>
-										<div class="row">
-											<div class="col-3 col-6-medium col-12-xsmall">
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary">Default</a></li>
-													<li><a href="#" class="button">Default</a></li>
-													<li><a href="#" class="button alt">Default</a></li>
-												</ul>
-											</div>
-											<div class="col-3 col-6 col-12-xsmall">
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary small">Small</a></li>
-													<li><a href="#" class="button small">Small</a></li>
-													<li><a href="#" class="button alt small">Small</a></li>
-												</ul>
-											</div>
-											<div class="col-3 col-6-medium col-12-xsmall">
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary fit">Default</a></li>
-													<li><a href="#" class="button fit">Default</a></li>
-													<li><a href="#" class="button alt fit">Default</a></li>
-												</ul>
-											</div>
-											<div class="col-3 col-6-medium col-12-xsmall">
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary small fit">Small</a></li>
-													<li><a href="#" class="button small fit">Small</a></li>
-													<li><a href="#" class="button alt small fit">Small</a></li>
-												</ul>
-											</div>
-										</div>
-									</section>
+	<div class="hero wrap">
+		<div class="hero-grid">
+			<div>
+				<p class="label" style="margin-bottom:1.4rem;">Engineer &amp; Project Manager — Massachusetts</p>
+				<h1>I build machines, processes, and <em>the teams that run them.</em></h1>
+				<p class="intro">I studied Management &amp; Engineering for Manufacturing at UConn (’25) — a dual program between the College of Engineering and the School of Business — and I hold a PMP. Today I work as a business process analyst in a global project management office; before that, two summers in Amazon operations and two years running UConn’s emerging-tech lab.</p>
+				<p class="intro">It all started with a robot. As captain of FTC team 12589, Pioneer Robotics, I helped take a high-school build team to the World Championships — and I’ve been chasing that same feeling, of a complicated thing finally working, ever since.</p>
+				<dl class="facts">
+					<div><dt>Education</dt><dd>B.S. Management &amp; Engineering for Manufacturing, University of Connecticut, 2025</dd></div>
+					<div><dt>Credential</dt><dd>Project Management Professional (PMP), Project Management Institute</dd></div>
+					<div><dt>Tools</dt><dd>Java · C++ · Python · R · SQL · Power BI · Fusion 360 · Arduino &amp; Raspberry Pi</dd></div>
+				</dl>
+			</div>
+			<figure class="portrait">
+				<img src="assets/img/portrait.jpg" alt="Portrait of Muneeb Syed" width="1000" height="1000">
+				<figcaption class="fig">Fig. 1 — <em>The author.</em> Shrewsbury, Massachusetts.</figcaption>
+			</figure>
+		</div>
+	</div>
 
-									<section>
-										<h4>Table</h4>
-										<h5>Default</h5>
-										<div class="table-wrapper">
-											<table>
-												<thead>
-													<tr>
-														<th>Name</th>
-														<th>Description</th>
-														<th>Price</th>
-													</tr>
-												</thead>
-												<tbody>
-													<tr>
-														<td>Item One</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Two</td>
-														<td>Vis ac commodo adipiscing arcu aliquet.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Three</td>
-														<td> Morbi faucibus arcu accumsan lorem.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Four</td>
-														<td>Vitae integer tempus condimentum.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Five</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-												</tbody>
-												<tfoot>
-													<tr>
-														<td colspan="2"></td>
-														<td>100.00</td>
-													</tr>
-												</tfoot>
-											</table>
-										</div>
-
-										<h5>Alternate</h5>
-										<div class="table-wrapper">
-											<table class="alt">
-												<thead>
-													<tr>
-														<th>Name</th>
-														<th>Description</th>
-														<th>Price</th>
-													</tr>
-												</thead>
-												<tbody>
-													<tr>
-														<td>Item One</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Two</td>
-														<td>Vis ac commodo adipiscing arcu aliquet.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Three</td>
-														<td> Morbi faucibus arcu accumsan lorem.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Four</td>
-														<td>Vitae integer tempus condimentum.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Five</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-												</tbody>
-												<tfoot>
-													<tr>
-														<td colspan="2"></td>
-														<td>100.00</td>
-													</tr>
-												</tfoot>
-											</table>
-										</div>
-									</section>
-
-									<section>
-										<h4>Buttons</h4>
-										<ul class="actions">
-											<li><a href="#" class="button primary">Primary</a></li>
-											<li><a href="#" class="button">Default</a></li>
-											<li><a href="#" class="button alt">Alternate</a></li>
-										</ul>
-										<ul class="actions">
-											<li><a href="#" class="button primary large">Large</a></li>
-											<li><a href="#" class="button">Default</a></li>
-											<li><a href="#" class="button alt small">Small</a></li>
-										</ul>
-										<ul class="actions fit">
-											<li><a href="#" class="button primary fit">Fit</a></li>
-											<li><a href="#" class="button fit">Fit</a></li>
-											<li><a href="#" class="button alt fit">Fit</a></li>
-										</ul>
-										<ul class="actions fit small">
-											<li><a href="#" class="button primary fit small">Fit + Small</a></li>
-											<li><a href="#" class="button fit small">Fit + Small</a></li>
-											<li><a href="#" class="button alt fit small">Fit + Small</a></li>
-										</ul>
-										<ul class="actions">
-											<li><a href="#" class="button primary icon solid fa-download">Icon</a></li>
-											<li><a href="#" class="button icon solid fa-download">Icon</a></li>
-											<li><a href="#" class="button alt icon solid fa-check">Icon</a></li>
-										</ul>
-										<ul class="actions">
-											<li><span class="button primary disabled">Primary</span></li>
-											<li><span class="button disabled">Default</span></li>
-											<li><span class="button alt disabled">Alternate</span></li>
-										</ul>
-									</section>
-
-									<section>
-										<h4>Form</h4>
-										<form method="post" action="#">
-											<div class="row gtr-uniform">
-												<div class="col-6 col-12-xsmall">
-													<input type="text" name="demo-name" id="demo-name" value="" placeholder="Name" />
-												</div>
-												<div class="col-6 col-12-xsmall">
-													<input type="email" name="demo-email" id="demo-email" value="" placeholder="Email" />
-												</div>
-												<div class="col-12">
-													<select name="demo-category" id="demo-category">
-														<option value="">- Category -</option>
-														<option value="1">Manufacturing</option>
-														<option value="1">Shipping</option>
-														<option value="1">Administration</option>
-														<option value="1">Human Resources</option>
-													</select>
-												</div>
-												<div class="col-4 col-12-medium">
-													<input type="radio" id="demo-priority-low" name="demo-priority" checked>
-													<label for="demo-priority-low">Low Priority</label>
-												</div>
-												<div class="col-4 col-12-medium">
-													<input type="radio" id="demo-priority-normal" name="demo-priority">
-													<label for="demo-priority-normal">Normal Priority</label>
-												</div>
-												<div class="col-4 col-12-medium">
-													<input type="radio" id="demo-priority-high" name="demo-priority">
-													<label for="demo-priority-high">High Priority</label>
-												</div>
-												<div class="col-6 col-12-medium">
-													<input type="checkbox" id="demo-copy" name="demo-copy">
-													<label for="demo-copy">Email me a copy of this message</label>
-												</div>
-												<div class="col-6 col-12-medium">
-													<input type="checkbox" id="demo-human" name="demo-human" checked>
-													<label for="demo-human">I am a human and not a robot</label>
-												</div>
-												<div class="col-12">
-													<textarea name="demo-message" id="demo-message" placeholder="Enter your message" rows="6"></textarea>
-												</div>
-												<div class="col-12">
-													<ul class="actions">
-														<li><input type="submit" value="Send Message" /></li>
-														<li><input type="reset" value="Reset" class="alt" /></li>
-													</ul>
-												</div>
-											</div>
-										</form>
-									</section>
-
-									<section>
-										<h4>Image</h4>
-										<h5>Fit</h5>
-										<span class="image fit"><img src="images/banner.jpg" alt="" /></span>
-										<div class="box alt">
-											<div class="row gtr-50 gtr-uniform">
-												<div class="col-4"><span class="image fit"><img src="images/pic01.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic02.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic03.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic02.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic03.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic01.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic03.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic01.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic02.jpg" alt="" /></span></div>
-											</div>
-										</div>
-										<h5>Left &amp; Right</h5>
-										<p><span class="image left"><img src="images/avatar.jpg" alt="" /></span>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent.</p>
-										<p><span class="image right"><img src="images/avatar.jpg" alt="" /></span>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent.</p>
-									</section>
-
-								</div>
-							</section>
-						-->
-
+	<section class="block" id="experience">
+		<div class="wrap">
+			<div class="section-head">
+				<h2>Experience</h2>
+				<span class="no">No. 01</span>
+			</div>
+			<div class="xp">
+				<div class="xp-row">
+					<div class="when">2025 — Present</div>
+					<div>
+						<h3>Business Process Analyst, Global PMO</h3>
+						<div class="org">Olympus Corporation of the Americas</div>
 					</div>
+					<p>Process and project work inside a global project management office — mapping how work actually gets done across regions, then making it measurable and repeatable.</p>
+				</div>
+				<div class="xp-row">
+					<div class="when">Summer 2024</div>
+					<div>
+						<h3>Operations Intern</h3>
+						<div class="org">Amazon</div>
+					</div>
+					<p>Returned to Amazon operations to devise floor-level operational solutions, turning observation on the floor into cost-saving changes to standard work.</p>
+				</div>
+				<div class="xp-row">
+					<div class="when">2022 — 2024</div>
+					<div>
+						<h3>Lab Specialist, OPIM Innovate Lab</h3>
+						<div class="org">UConn School of Business</div>
+					</div>
+					<p>Ran the emerging-tech lab floor: wrote nine hands-on project guides across drones, circuitry, and IoT that helped grow monthly student visits by 231%, and coached students through projects in predictive analytics, Power BI, R, SQL, Python, 3D printing, and XR.</p>
+				</div>
+				<div class="xp-row">
+					<div class="when">Summer 2023</div>
+					<div>
+						<h3>Area Manager Intern</h3>
+						<div class="org">Amazon</div>
+					</div>
+					<p>Led associates on a live fulfillment floor — my first taste of management where the metrics update by the hour.</p>
+				</div>
+			</div>
+		</div>
+	</section>
 
-				<!-- Footer -->
-					<section id="footer">
-						<div class="container">
-							<ul class="copyright">
-								<li> Muneeb Syed</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-							</ul>
-						</div>
-					</section>
-
+	<section class="block" id="work" style="padding-bottom:0;">
+		<div class="wrap">
+			<div class="section-head">
+				<h2>Selected Work</h2>
+				<span class="no">No. 02</span>
 			</div>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+			<article class="project">
+				<div class="media">
+					<img src="assets/img/craterbot.jpg" alt="CraterBot, Pioneer Robotics’ 2018–19 competition robot, lit in red" loading="lazy">
+					<p class="fig">Fig. 2 — <em>CraterBot,</em> 2018–19. Mecanum drive, gravity mineral sorter, 32-lb linear actuator lift.</p>
+				</div>
+				<div>
+					<p class="meta">FIRST Tech Challenge · Team Captain · 2018 — 2021</p>
+					<h3>Pioneer Robotics, Team 12589</h3>
+					<p>Three seasons, three robots, and a run from local qualifiers to the World Championships in Detroit. I joined as a builder and finished as team captain — owning the build schedule, the engineering notebook, and the job of keeping a dozen teenagers shipping on a deadline.</p>
+					<p>CraterBot placed 12th overall at Worlds and 1st in autonomous programming. Its successors, SkyBot and RingBot, moved us from kit parts to fully custom Fusion 360 designs cut on our own laser cutter.</p>
+					<p class="laurels">Massachusetts State Championship winning-alliance pick · 12th seed and 1st in autonomous programming, 2019 World Championships · citations from the Massachusetts Senate and House of Representatives.</p>
+				</div>
+			</article>
 
-	</body>
+			<article class="project flip">
+				<div class="media">
+					<img src="assets/img/wearable.jpg" alt="Breadboard prototype of the emergency-alert wearable with GPS/GSM module and sensors" loading="lazy">
+					<p class="fig">Fig. 3 — Prototype on the bench: Arduino Nano, SIM808 GPS/GSM, flame, gas, temperature, and pulse sensors.</p>
+				</div>
+				<div>
+					<p class="meta">IoT · Massachusetts State Science &amp; Engineering Fair</p>
+					<h3>A wearable that calls for help when you can’t</h3>
+					<p>The slowest part of an emergency is often just being found. With my partner Saad Mufti, I built a wearable that watches for fire, gas, extreme heat, and abnormal vitals — and when things go wrong, texts emergency contacts with the wearer’s live GPS position, no phone required.</p>
+					<p class="laurels">Honorable Mention, MSSEF at MIT · citation from the Massachusetts State Senate.</p>
+				</div>
+			</article>
+
+			<article class="project">
+				<div class="media">
+					<img src="assets/img/range.jpg" alt="Wearable ultrasonic navigation rig strapped to the body" loading="lazy">
+					<p class="fig">Fig. 4 — Five ultrasonic sensors at head, chest, and knee height, each paired with a vibration motor.</p>
+				</div>
+				<div>
+					<p class="meta">Assistive Hardware · Arduino</p>
+					<h3>Haptic navigation for the visually impaired</h3>
+					<p>A cane finds what’s at your feet; it says nothing about the sign hanging at head height. This rig places ultrasonic rangefinders around the body and translates distance into vibration, so obstacles announce themselves through touch before contact.</p>
+					<p class="laurels">1st place, Worcester Regional Science &amp; Engineering Fair · 2nd place, Massachusetts State Science &amp; Engineering Fair.</p>
+				</div>
+			</article>
+
+			<article class="project flip">
+				<div class="media">
+					<img src="assets/img/arm.jpg" alt="Robotic arm prototype above a breadboard of jumper wires" loading="lazy">
+					<p class="fig">Fig. 5 — The prosthetic arm test bench, mid-wiring. Not pictured: the hours of untangling.</p>
+				</div>
+				<div>
+					<p class="meta">Computer Vision · Robotics</p>
+					<h3>A prosthetic arm steered by gesture</h3>
+					<p>A prosthetic arm that mirrors gestures made by the user’s other arm, read through computer vision — control without electrodes, surgery, or anything invasive. Camera in, servo motion out.</p>
+				</div>
+			</article>
+
+			<article class="project">
+				<div class="media">
+					<img src="assets/img/skystone.jpg" alt="SkyBot competition robot with custom intake on the field" loading="lazy">
+					<p class="fig">Fig. 6 — <em>SkyBot</em> at speed, 2019–20 season. Compliant-wheel intake, twin 52-inch linear slides.</p>
+				</div>
+				<div>
+					<p class="meta">Autonomy · MIT Beaver Works Summer Institute</p>
+					<h3>Autonomous racing, and everything it taught me</h3>
+					<p>At MIT’s Beaver Works Summer Institute I worked on an autonomous RACECAR that navigated a track by LiDAR — my first serious contact with the gap between “works in simulation” and “works on the floor.” That gap is roughly where I’ve made my career since.</p>
+				</div>
+			</article>
+
+		</div>
+		<div class="break" style="margin-top:3.5rem;">
+			<div class="inner">
+				<img src="assets/img/sparks.jpg" alt="Muneeb grinding metal stock at a workbench, sparks flying" loading="lazy">
+				<div class="side">
+					<blockquote>“The best part of CAD is that it takes the guesswork out. The best part of the shop is that it puts some back in.”</blockquote>
+					<p class="fig">Fig. 7 — In the shop. When I’m not at a desk I’m usually here: the workbench under my desk, the infinity mirror in the family room, and most of the furniture mistakes in between are mine.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="block" id="teaching">
+		<div class="wrap">
+			<div class="section-head">
+				<h2>Teaching &amp; Outreach</h2>
+				<span class="no">No. 03</span>
+			</div>
+			<p class="teach-lead">The fastest way to find the holes in your own understanding is to teach a twelve-year-old. I designed and ran the Saint John’s Robotics Summer Camp for three years — a 60-hour course covering 3D printing, laser cutting, CNC, and CAD, moved fully online in 2020 with Arduino kits shipped to every camper. Before that I built a weekend FLL robotics course for my old middle school, and spent two years demoing robots to some ten thousand visitors at WPI’s Touch Tomorrow festival.</p>
+			<p class="teach-lead">Off the clock, I serve with <a href="https://ymsite.com">Young Muslims</a>, mentoring youth in my community — different curriculum, same principle: show up consistently and hand people tools.</p>
+			<div class="strip">
+				<figure>
+					<img src="assets/img/touch-tomorrow.jpg" alt="Muneeb showing the competition robot to a group of young children" loading="lazy">
+					<figcaption class="fig">Fig. 8 — Touch Tomorrow, WPI. The robot survived; the drivers were six.</figcaption>
+				</figure>
+				<figure>
+					<img src="assets/img/camp.jpg" alt="Campers watching a robotics demonstration at summer camp" loading="lazy">
+					<figcaption class="fig">Fig. 9 — Saint John’s Robotics Summer Camp, bridge-testing day.</figcaption>
+				</figure>
+				<figure>
+					<img src="assets/img/robot-class.jpg" alt="Muneeb teaching at a whiteboard" loading="lazy">
+					<figcaption class="fig">Fig. 10 — Weekend FLL course: simple machines first, sensors later.</figcaption>
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	<section class="block" id="recognition">
+		<div class="wrap">
+			<div class="section-head">
+				<h2>Recognition</h2>
+				<span class="no">No. 04</span>
+			</div>
+			<ol class="honors">
+				<li><div>Citations for achievement in the FIRST Tech Challenge <span class="who">Massachusetts State Senate &amp; House of Representatives, presented at the State House</span></div></li>
+				<li><div>Recognized for outstanding STEM contributions and community outreach <span class="who">Lt. Governor Karyn Polito, Commonwealth of Massachusetts</span></div></li>
+				<li><div>1st in Autonomous Programming · 12th seed overall <span class="who">FIRST Tech Challenge World Championships, Detroit, 2019</span></div></li>
+				<li><div>Honorable Mention &amp; State Senate citation <span class="who">Massachusetts State Science &amp; Engineering Fair at MIT</span></div></li>
+				<li><div>1st place, Worcester Regional Science &amp; Engineering Fair <span class="who">for the haptic navigation device</span></div></li>
+				<li><div>Project Management Professional (PMP) <span class="who">Project Management Institute</span></div></li>
+			</ol>
+		</div>
+	</section>
+
+</main>
+
+<footer class="site" id="contact">
+	<div class="wrap">
+		<p class="label" style="margin-bottom:1.2rem;">No. 05 — Contact</p>
+		<h2>If it involves a whiteboard, a spreadsheet, or a soldering iron, I’m interested.</h2>
+		<div class="contact-links">
+			<a href="mailto:muneeb.syed@youngmuslims.com">Email</a>
+			<a href="https://www.linkedin.com/in/muneeb1syed/">LinkedIn</a>
+			<a href="https://github.com/muneeb1syed">GitHub</a>
+		</div>
+		<div class="colophon">
+			<span>© 2026 Muneeb Syed</span>
+			<span>Set in Newsreader &amp; IBM Plex Mono · Made in Massachusetts</span>
+		</div>
+	</div>
+</footer>
+
+</body>
 </html>
