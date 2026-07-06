@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muneeb Syed — Option 6 · The Forge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter+Tight:ital,wght@0,400;0,600;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+	:root {
+		--bg:#0b0a08; --bg2:#12100c; --line:#26221a; --text:#e6e1d5; --dim:#8f8a7b;
+		--amber:#ffb347; --hot:#ff6a00; --ember:#ff8c1a;
+	}
+	* { margin:0; padding:0; box-sizing:border-box; }
+	html { scroll-behavior:smooth; }
+	body { background:var(--bg); color:var(--text); font-family:"Inter Tight", system-ui, sans-serif; line-height:1.55; overflow-x:hidden; }
+	a { color:inherit; text-decoration:none; }
+	::selection { background:var(--hot); color:#000; }
+	.wrap { max-width:78rem; margin:0 auto; padding:0 1.6rem; }
+	.mono { font-family:"JetBrains Mono", monospace; }
+	.tag { font-family:"JetBrains Mono", monospace; font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); }
+	.tag b { color:var(--amber); font-weight:400; }
+
+	/* particle canvas sits above bg, below content */
+	#sparks { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:3; }
+	.content { position:relative; z-index:2; }
+
+	/* header */
+	header { position:fixed; top:0; left:0; right:0; z-index:10; border-bottom:1px solid var(--line); background:rgba(11,10,8,.82); backdrop-filter:blur(6px); }
+	header .wrap { display:flex; justify-content:space-between; align-items:center; padding-top:.95rem; padding-bottom:.95rem; }
+	.logo { font-family:"JetBrains Mono",monospace; font-size:.78rem; letter-spacing:.12em; color:var(--text); }
+	.logo em { color:var(--hot); font-style:normal; }
+	nav { display:flex; gap:1.6rem; }
+	nav a { font-family:"JetBrains Mono",monospace; font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); transition:color .2s; }
+	nav a:hover { color:var(--amber); }
+
+	/* hero */
+	.hero { min-height:100vh; display:flex; align-items:center; padding:7rem 0 4rem; position:relative; }
+	.hero .wrap { display:grid; grid-template-columns:7fr 5fr; gap:4rem; align-items:center; }
+	h1 { font-size:clamp(2.6rem,6vw,5.2rem); font-weight:900; letter-spacing:-.03em; line-height:.98; text-transform:uppercase; color:#f5f1e6; }
+	h1 .hot { color:transparent; -webkit-text-stroke:1.5px var(--amber); }
+	h1 .glow { color:var(--amber); text-shadow:0 0 26px rgba(255,106,0,.45); }
+	.hero p.lede { margin-top:1.8rem; max-width:50ch; color:var(--dim); font-size:1.08rem; }
+	.hero p.lede b { color:var(--text); font-weight:600; }
+	.hero .cta { display:inline-flex; align-items:center; gap:.7rem; margin-top:2.4rem; border:1px solid var(--amber); color:var(--amber); font-family:"JetBrains Mono",monospace; font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; padding:.85rem 1.4rem; transition:background .2s, color .2s, box-shadow .2s; }
+	.hero .cta:hover { background:var(--amber); color:#0b0a08; box-shadow:0 0 34px rgba(255,140,26,.35); }
+
+	.forge-frame { position:relative; border:1px solid var(--line); padding:.7rem; background:var(--bg2); }
+	.forge-frame img { width:100%; display:block; filter:contrast(1.05) saturate(1.05); }
+	.forge-frame .cap { display:block; padding-top:.6rem; font-family:"JetBrains Mono",monospace; font-size:.6rem; letter-spacing:.1em; color:var(--dim); }
+	.forge-frame .corner { position:absolute; width:14px; height:14px; border:1.5px solid var(--amber); }
+	.forge-frame .corner.tl { top:-1px; left:-1px; border-right:none; border-bottom:none; }
+	.forge-frame .corner.tr { top:-1px; right:-1px; border-left:none; border-bottom:none; }
+	.forge-frame .corner.bl { bottom:-1px; left:-1px; border-right:none; border-top:none; }
+	.forge-frame .corner.br { bottom:-1px; right:-1px; border-left:none; border-top:none; }
+
+	/* ticker */
+	.ticker { border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; background:var(--bg2); padding:.8rem 0; position:relative; }
+	.ticker .track { display:flex; gap:3rem; width:max-content; animation:scroll 36s linear infinite; }
+	.ticker span { font-family:"JetBrains Mono",monospace; font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); white-space:nowrap; }
+	.ticker span b { color:var(--amber); font-weight:400; }
+	@keyframes scroll { to { transform:translateX(-50%); } }
+
+	/* sections + reveal */
+	section { padding:5.5rem 0; }
+	section + section { border-top:1px solid var(--line); }
+	.sec-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.6rem; }
+	h2 { font-size:clamp(1.6rem,3vw,2.3rem); font-weight:800; letter-spacing:-.01em; text-transform:uppercase; color:#f5f1e6; }
+	.reveal { opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+	.reveal.in { opacity:1; transform:none; }
+
+	/* stats */
+	.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+	.stat { background:var(--bg); padding:2rem 1.6rem; }
+	.stat b { display:block; font-size:clamp(2rem,4vw,3.2rem); font-weight:900; letter-spacing:-.02em; color:var(--amber); font-variant-numeric:tabular-nums; }
+	.stat span { font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
+
+	/* experience */
+	.xp-row { display:grid; grid-template-columns:11rem 1fr 1.4fr; gap:2rem; padding:1.4rem 0; border-top:1px solid var(--line); }
+	.xp-row:last-child { border-bottom:1px solid var(--line); }
+	.xp-row .when { font-family:"JetBrains Mono",monospace; font-size:.68rem; color:var(--hot); padding-top:.3rem; letter-spacing:.06em; }
+	.xp-row h3 { font-size:1.08rem; font-weight:600; color:#f5f1e6; }
+	.xp-row .org { font-size:.85rem; color:var(--dim); }
+	.xp-row p { font-size:.92rem; color:var(--dim); }
+	.xp-row p b { color:var(--text); font-weight:600; }
+
+	/* projects */
+	.pgrid { display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; }
+	.card { position:relative; border:1px solid var(--line); background:var(--bg2); overflow:hidden; transition:border-color .25s, transform .25s, box-shadow .25s; }
+	.card:hover { border-color:var(--ember); transform:translateY(-4px); box-shadow:0 12px 44px rgba(255,106,0,.13); }
+	.card .imgwrap { overflow:hidden; }
+	.card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; transform:scale(1.01); transition:transform .6s ease; }
+	.card:hover img { transform:scale(1.06); }
+	.card .body { padding:1.2rem 1.3rem 1.4rem; }
+	.card h3 { font-size:1.15rem; font-weight:700; color:#f5f1e6; }
+	.card p { margin-top:.45rem; font-size:.9rem; color:var(--dim); }
+	.card .foot { margin-top:.9rem; padding-top:.7rem; border-top:1px dashed var(--line); font-family:"JetBrains Mono",monospace; font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); }
+	.card .foot b { color:var(--amber); font-weight:400; }
+	.card.feature { grid-column:span 2; display:grid; grid-template-columns:1.25fr 1fr; }
+	.card.feature img { height:100%; aspect-ratio:auto; min-height:17rem; }
+	.card.feature .body { align-self:center; }
+
+	/* teaching */
+	.teach { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.6rem; }
+	.teach .card p { min-height:0; }
+
+	/* contact */
+	.contact { text-align:center; padding:7rem 0 6rem; }
+	.contact h2 { font-size:clamp(2.2rem,6vw,4.6rem); font-weight:900; text-transform:uppercase; letter-spacing:-.02em; line-height:1; max-width:22ch; margin:0 auto; }
+	.contact h2 .glow { color:var(--amber); text-shadow:0 0 30px rgba(255,106,0,.4); }
+	.contact .sub { margin:1.4rem auto 0; max-width:46ch; color:var(--dim); }
+	.btns { display:flex; justify-content:center; gap:1.2rem; margin-top:2.6rem; flex-wrap:wrap; }
+	.btn { border:1px solid var(--line); padding:.9rem 1.6rem; font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--text); transition:border-color .2s, color .2s, box-shadow .2s; }
+	.btn:hover { border-color:var(--amber); color:var(--amber); box-shadow:0 0 26px rgba(255,140,26,.25); }
+	.btn.primary { border-color:var(--amber); background:var(--amber); color:#0b0a08; }
+	.btn.primary:hover { box-shadow:0 0 40px rgba(255,140,26,.5); color:#000; }
+
+	footer { border-top:1px solid var(--line); padding:1.4rem 0; }
+	footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.6rem; }
+	footer span { font-family:"JetBrains Mono",monospace; font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); }
+
+	@media (max-width:900px){
+		.hero { padding-top:6rem; }
+		.hero .wrap { grid-template-columns:1fr; gap:2.6rem; }
+		.forge-frame { max-width:24rem; }
+		.stats { grid-template-columns:1fr 1fr; }
+		.xp-row { grid-template-columns:1fr; gap:.35rem; }
+		.pgrid { grid-template-columns:1fr; }
+		.card.feature { grid-column:span 1; grid-template-columns:1fr; }
+		.card.feature img { min-height:0; aspect-ratio:16/9; }
+		.teach { grid-template-columns:1fr; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.ticker .track { animation:none; }
+		.reveal { opacity:1; transform:none; transition:none; }
+		html { scroll-behavior:auto; }
+	}
+</style>
+</head>
+<body>
+
+<canvas id="sparks" aria-hidden="true"></canvas>
+
+<div class="content">
+
+<header>
+	<div class="wrap">
+		<a class="logo" href="#top">MUNEEB<em>/</em>SYED</a>
+		<nav><a href="#experience">Experience</a><a href="#work">Work</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a></nav>
+	</div>
+</header>
+
+<div class="hero" id="top">
+	<div class="wrap">
+		<div>
+			<p class="tag" style="margin-bottom:1.3rem;"><b>ENGINEER &amp; PROJECT MANAGER</b> · MASSACHUSETTS</p>
+			<h1>Where metal meets <span class="hot">method</span>, <span class="glow">sparks fly.</span></h1>
+			<p class="lede"><b>Muneeb Syed</b> — UConn Management &amp; Engineering for Manufacturing ’25, PMP. Business process analyst in a global PMO by day. Before that: Amazon operations, UConn’s emerging-tech lab, and captain of a World-Championship FTC robotics team. Still happiest within arm’s reach of a grinder.</p>
+			<a class="cta" href="#work">See the work <span>→</span></a>
+		</div>
+		<div class="forge-frame" id="forgeFrame">
+			<span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+			<img id="forgeImg" src="../assets/img/sparks.jpg" alt="Muneeb at the bench, angle grinder throwing sparks">
+			<span class="cap">LIVE FEED · BENCH 01 — ANGLE GRINDER, MILD STEEL</span>
+		</div>
+	</div>
+</div>
+
+<div class="ticker" aria-hidden="true">
+	<div class="track" id="tickerTrack">
+		<span><b>12TH SEED</b> — FTC WORLD CHAMPIONSHIPS, DETROIT</span>
+		<span><b>1ST</b> — AUTONOMOUS PROGRAMMING, WORLDS 2019</span>
+		<span><b>PMP</b> — PROJECT MANAGEMENT INSTITUTE</span>
+		<span><b>+231%</b> — LAB VISITS, UCONN OPIM INNOVATE</span>
+		<span><b>CITATIONS</b> — MASS. SENATE &amp; HOUSE</span>
+		<span><b>1ST PLACE</b> — WORCESTER REGIONAL SCIENCE FAIR</span>
+		<span><b>10,000</b> — VISITORS, WPI TOUCH TOMORROW</span>
+		<span><b>UCONN MEM ’25</b> — ENGINEERING × BUSINESS</span>
+	</div>
+</div>
+
+<section id="stats" style="border-top:none;">
+	<div class="wrap reveal">
+		<div class="stats">
+			<div class="stat"><b data-count="231" data-prefix="+" data-suffix="%">0</b><span>Lab visits, OPIM Innovate</span></div>
+			<div class="stat"><b data-count="12" data-suffix="th">0</b><span>Seed, FTC Worlds 2019</span></div>
+			<div class="stat"><b data-count="1" data-suffix="st">0</b><span>Autonomous programming, Worlds</span></div>
+			<div class="stat"><b data-count="10" data-suffix="k">0</b><span>Festival visitors taught</span></div>
+		</div>
+	</div>
+</section>
+
+<section id="experience">
+	<div class="wrap">
+		<div class="sec-head reveal"><h2>Experience</h2><span class="tag">SEC.01 / WORK LOG</span></div>
+		<div class="xp-row reveal"><span class="when">2025 → PRESENT</span><div><h3>Business Process Analyst, Global PMO</h3><div class="org">Olympus Corporation of the Americas</div></div><p>Process and project work in a global project management office — mapping how work <b>actually</b> gets done across regions, then making it measurable and repeatable.</p></div>
+		<div class="xp-row reveal"><span class="when">SUMMER 2024</span><div><h3>Operations Intern</h3><div class="org">Amazon</div></div><p>Floor-level operational solutions — observation turned into <b>cost-saving changes</b> to standard work.</p></div>
+		<div class="xp-row reveal"><span class="when">2022 → 2024</span><div><h3>Lab Specialist, OPIM Innovate Lab</h3><div class="org">UConn School of Business</div></div><p>Nine hands-on guides across drones, circuitry, and IoT; monthly student visits up <b>231%</b>. Coached projects in Power BI, R, SQL, Python, 3D printing, XR.</p></div>
+		<div class="xp-row reveal"><span class="when">SUMMER 2023</span><div><h3>Area Manager Intern</h3><div class="org">Amazon</div></div><p>Led associates on a live fulfillment floor — metrics that update <b>by the hour</b>.</p></div>
+	</div>
+</section>
+
+<section id="work">
+	<div class="wrap">
+		<div class="sec-head reveal"><h2>Selected Work</h2><span class="tag">SEC.02 / BUILDS</span></div>
+		<div class="pgrid">
+			<div class="card feature reveal">
+				<div class="imgwrap"><img src="../assets/img/craterbot.jpg" alt="CraterBot lit in red"></div>
+				<div class="body">
+					<p class="tag" style="margin-bottom:.5rem;"><b>FTC 12589</b> · TEAM CAPTAIN · 2018–21</p>
+					<h3>Pioneer Robotics</h3>
+					<p>Three seasons, three robots, from kit parts to fully custom Fusion 360 designs cut in-house. The run ended at the World Championships in Detroit: 12th seed overall, 1st in autonomous programming, and citations from the Massachusetts Senate and House.</p>
+					<p class="foot"><b>UNIT: CRATERBOT</b> · MECANUM DRIVE / GRAVITY SORTER / 32LB LIFT</p>
+				</div>
+			</div>
+			<div class="card reveal">
+				<div class="imgwrap"><img src="../assets/img/wearable.jpg" alt="Emergency wearable prototype"></div>
+				<div class="body">
+					<h3>Emergency-alert wearable</h3>
+					<p>Watches for fire, gas, extreme heat, and abnormal vitals; texts live GPS position to emergency contacts — no phone required.</p>
+					<p class="foot"><b>MSSEF @ MIT</b> · HONORABLE MENTION + SENATE CITATION</p>
+				</div>
+			</div>
+			<div class="card reveal">
+				<div class="imgwrap"><img src="../assets/img/range.jpg" alt="Haptic navigation rig"></div>
+				<div class="body">
+					<h3>Haptic navigation rig</h3>
+					<p>Five ultrasonic rangefinders at head, chest, and knee height translate distance into vibration for visually impaired users.</p>
+					<p class="foot"><b>1ST</b> WORCESTER REGIONAL · <b>2ND</b> MSSEF</p>
+				</div>
+			</div>
+			<div class="card reveal">
+				<div class="imgwrap"><img src="../assets/img/arm.jpg" alt="Prosthetic arm test bench"></div>
+				<div class="body">
+					<h3>Gesture-steered prosthetic arm</h3>
+					<p>Mirrors gestures from the user’s other arm via computer vision — control without electrodes or anything invasive.</p>
+					<p class="foot"><b>STACK:</b> CAMERA IN / SERVO OUT</p>
+				</div>
+			</div>
+			<div class="card reveal">
+				<div class="imgwrap"><img src="../assets/img/skystone.jpg" alt="SkyBot mid-match"></div>
+				<div class="body">
+					<h3>Autonomous LiDAR racecar</h3>
+					<p>MIT Beaver Works Summer Institute: track navigation by LiDAR, and a first serious contact with the sim-to-floor gap.</p>
+					<p class="foot"><b>MIT BWSI</b> · LINCOLN LABORATORY</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="teaching">
+	<div class="wrap">
+		<div class="sec-head reveal"><h2>Teaching &amp; Outreach</h2><span class="tag">SEC.03 / PASS IT ON</span></div>
+		<div class="teach">
+			<div class="card reveal">
+				<div class="imgwrap"><img src="../assets/img/touch-tomorrow.jpg" alt="Robot demo for kids at WPI"></div>
+				<div class="body"><h3>WPI Touch Tomorrow</h3><p>Robot demos and drivable soccer bots for a festival crowd of roughly ten thousand, two years running.</p></div>
+			</div>
+			<div class="card reveal">
+				<div class="imgwrap"><img src="../assets/img/camp.jpg" alt="Summer camp bridge testing"></div>
+				<div class="body"><h3>Robotics Summer Camp</h3><p>Designed and ran a 60-hour course — 3D printing, laser cutting, CNC, CAD — fully online in 2020 with Arduino kits shipped to every camper.</p></div>
+			</div>
+			<div class="card reveal">
+				<div class="imgwrap"><img src="../assets/img/robot-class.jpg" alt="Teaching at a whiteboard"></div>
+				<div class="body"><h3>FLL course + mentorship</h3><p>A weekend robotics course for his old middle school, and ongoing youth mentorship with Young Muslims.</p></div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="contact" id="contact">
+	<div class="wrap reveal">
+		<p class="tag" style="margin-bottom:1.2rem;">SEC.04 / CONTACT</p>
+		<h2>Bring me something <span class="glow">worth grinding</span> for.</h2>
+		<p class="sub">A process that leaks, a robot that drifts, a team that ships late — or a good idea that needs a builder.</p>
+		<div class="btns">
+			<a class="btn primary spark-btn" href="mailto:muneeb.syed@youngmuslims.com">Email me</a>
+			<a class="btn spark-btn" href="https://www.linkedin.com/in/muneeb1syed/">LinkedIn</a>
+			<a class="btn spark-btn" href="https://github.com/muneeb1syed">GitHub</a>
+		</div>
+	</div>
+</section>
+
+<footer>
+	<div class="wrap">
+		<span>© 2026 MUNEEB SYED</span>
+		<span>HAND-BUILT · CANVAS SPARKS, NO LIBRARIES</span>
+	</div>
+</footer>
+
+</div>
+
+<script>
+(() => {
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	/* ---------- scroll reveals ---------- */
+	const io = new IntersectionObserver(es => es.forEach(e => {
+		if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+	}), { threshold: .12 });
+	document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+	/* ---------- count-up stats ---------- */
+	const fmt = el => {
+		const t = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+		if (reduce) { el.textContent = pre + t + suf; return; }
+		const start = performance.now(), dur = 1400;
+		(function tick(now) {
+			const p = Math.min((now - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+			el.textContent = pre + Math.round(t * eased) + suf;
+			if (p < 1) requestAnimationFrame(tick);
+		})(start);
+	};
+	const sio = new IntersectionObserver(es => es.forEach(e => {
+		if (e.isIntersecting) { fmt(e.target); sio.unobserve(e.target); }
+	}), { threshold: .6 });
+	document.querySelectorAll('[data-count]').forEach(el => sio.observe(el));
+
+	/* ---------- spark particle system ---------- */
+	if (reduce) return;
+	const cv = document.getElementById('sparks'), ctx = cv.getContext('2d');
+	let W, H, dpr;
+	const resize = () => {
+		dpr = Math.min(devicePixelRatio || 1, 2);
+		W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
+		cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+	};
+	resize(); addEventListener('resize', resize);
+
+	const mobile = matchMedia('(max-width: 900px)').matches;
+	const P = [];               // live particles
+	const MAX = mobile ? 260 : 700;
+
+	function spawn(x, y, opts = {}) {
+		if (P.length >= MAX) return;
+		const a = (opts.angle ?? -Math.PI / 3) + (Math.random() - .5) * (opts.spread ?? 1.6);
+		const sp = (opts.speed ?? 7) * (0.35 + Math.random());
+		P.push({
+			x, y,
+			vx: Math.cos(a) * sp * dpr,
+			vy: Math.sin(a) * sp * dpr,
+			life: 1,
+			decay: 0.008 + Math.random() * (opts.decay ?? 0.02),
+			w: (opts.size ?? 1.1) * dpr * (0.6 + Math.random() * .9),
+			ember: !!opts.ember
+		});
+	}
+
+	/* emitter anchored to the grind point of the hero photo */
+	const img = document.getElementById('forgeImg');
+	function grindPoint() {
+		const r = img.getBoundingClientRect();
+		if (r.bottom < 0 || r.top > innerHeight) return null;
+		return { x: (r.left + r.width * .47) * dpr, y: (r.top + r.height * .58) * dpr };
+	}
+
+	/* burst sparks on contact-button hover */
+	document.querySelectorAll('.spark-btn').forEach(btn => {
+		btn.addEventListener('mouseenter', () => {
+			const r = btn.getBoundingClientRect();
+			for (let i = 0; i < 26; i++)
+				spawn((r.left + Math.random() * r.width) * dpr, (r.top + r.height * .5) * dpr,
+					{ angle: -Math.PI / 2, spread: 2.6, speed: 5, size: 1 });
+		});
+	});
+
+	/* faint cursor trail, hero only */
+	let lastTrail = 0;
+	addEventListener('mousemove', e => {
+		if (mobile || e.clientY > innerHeight || performance.now() - lastTrail < 40) return;
+		if (scrollY > innerHeight * .9) return;
+		lastTrail = performance.now();
+		spawn(e.clientX * dpr, e.clientY * dpr, { angle: Math.PI / 2, spread: 3, speed: 1.2, size: .8, decay: .05 });
+	});
+
+	const G = 0.16;             // gravity
+	let frame = 0;
+	function loop() {
+		frame++;
+		ctx.clearRect(0, 0, W, H);
+
+		/* continuous grind stream + random bursts while hero visible */
+		const gp = grindPoint();
+		if (gp) {
+			const burst = Math.random() < .04 ? 26 : 0;
+			const n = 3 + burst;
+			for (let i = 0; i < n; i++)
+				spawn(gp.x, gp.y, { angle: -Math.PI * .28, spread: burst ? 2.4 : 1.5, speed: burst ? 10 : 7.5 });
+		}
+
+		/* ambient embers rising site-wide */
+		if (frame % 9 === 0)
+			spawn(Math.random() * W, H + 10, { angle: -Math.PI / 2, spread: .5, speed: .9, size: .8, decay: .004, ember: true });
+
+		ctx.globalCompositeOperation = 'lighter';
+		for (let i = P.length - 1; i >= 0; i--) {
+			const p = P[i];
+			const px = p.x, py = p.y;
+			if (!p.ember) p.vy += G * dpr;
+			p.vx *= .985; p.vy *= p.ember ? .995 : .985;
+			if (p.ember) p.x += Math.sin(frame / 30 + i) * .4 * dpr;
+			p.x += p.vx; p.y += p.vy;
+			p.life -= p.decay;
+			/* bounce off "floor" of viewport with damping */
+			if (!p.ember && p.y > H - 4 && p.vy > 0) { p.vy *= -0.45; p.life -= .15; }
+			if (p.life <= 0) { P.splice(i, 1); continue; }
+
+			const l = p.life;
+			const r = 255, g = Math.round(120 + 135 * l), b = Math.round(40 * l * l * 255 / 255 * (l > .7 ? 3 : .6));
+			ctx.strokeStyle = `rgba(${r},${g},${Math.min(b,255)},${Math.min(l * 1.4, 1)})`;
+			ctx.lineWidth = p.w * l;
+			ctx.beginPath();
+			ctx.moveTo(px, py);
+			ctx.lineTo(p.x, p.y);
+			ctx.stroke();
+		}
+		ctx.globalCompositeOperation = 'source-over';
+		requestAnimationFrame(loop);
+	}
+	loop();
+})();
+</script>
+
+</body>
+</html>
